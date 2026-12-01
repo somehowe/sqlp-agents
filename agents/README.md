@@ -12,7 +12,15 @@ mkdir -p build/paper
 pdfinfo build/paper/paper.pdf
 ```
 
-The rebuilt PDF should have four pages. To edit in Overleaf, upload the contents of `agents/paper/` with its subdirectories and select `paper.tex` as the main document. For a change to the reported numbers, the [table and figure generator](paper/build_results.py) reads the four [saved study summaries](paper/inputs/). Regenerate with `python3 agents/paper/build_results.py` using Matplotlib 3.11.2. The [claim totals and evidence hashes](paper/claims-machine.json) record which inputs support the comparison.
+The rebuilt PDF should have four pages. To edit in Overleaf, upload the contents of `agents/paper/` with its subdirectories and select `paper.tex` as the main document.
+
+To regenerate the table and chart, the [generator](paper/build_results.py) reads the four [saved study summaries](paper/inputs/). The following commands reproduce the archived `results.tex`, figure PDF and [claim totals](paper/claims-machine.json) with Python 3.12 on Linux.
+
+```sh
+python3.12 -m venv build/paper-env
+build/paper-env/bin/pip install -r agents/paper/plot-requirements.txt
+build/paper-env/bin/python agents/paper/build_results.py
+```
 
 ## Run the demo shown in the paper
 
