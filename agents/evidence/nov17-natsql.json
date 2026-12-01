@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "kind": "natsql_scale_control_summary",
+  "completed": true,
+  "unique_questions": 188,
+  "questions_added_to_parent_distinct_count": 0,
+  "completed_new_natsql_batches": 141,
+  "generated_new_natsql_outputs": 564,
+  "reexecuted_converted_primary_outputs": 554,
+  "by_model": {
+    "gpt-6-luna": {
+      "languages": {
+        "sql": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 17403,
+            "total_tokens": 154106
+          },
+          "token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 17403,
+            "total_tokens": 154106
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 15836,
+              "total_tokens": 143024
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 15836,
+              "total_tokens": 143024
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "sqlp": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 14014,
+            "total_tokens": 152127
+          },
+          "token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 14014,
+            "total_tokens": 152127
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 12889,
+              "total_tokens": 141397
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 12889,
+              "total_tokens": 141397
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "natsql": {
+          "generated": 188,
+          "correct": 171,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 147983,
+            "output_tokens": 30608,
+            "total_tokens": 178591
+          },
+          "token_usage": null,
+          "unobserved_api_attempts": 1,
+          "received_response_calls": 47,
+          "api_token_usage_complete": false,
+          "usage_unknown_batches": 0,
+          "errors": {
+            "wrong_answer": 15,
+            "conversion_rejected": 2
+          },
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 171,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 165,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 137748,
+              "output_tokens": 27895,
+              "total_tokens": 165643
+            },
+            "unobserved_api_attempts": 1,
+            "received_response_calls": 44,
+            "api_token_usage_complete": false,
+            "token_usage": null
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 0
+          }
+        }
+      },
+      "natsql_contrast_rescoring": {
+        "attempts": 188,
+        "correct": 171,
+        "primary_match_contrast_mismatch": 0
+      },
+      "accounting_binding_scope": "strict ledger and artifact validation",
+      "natsql_recovery_manifest_bindings": [
+        {
+          "manifest": "/home/ryanh/sql-p/resources/experiments/scale-study-2026-11-16/multi-model/natsql-controls/luna/runs/request-00030/transport-recovery.json",
+          "sha256": "58dde70e1be783bc95190ac9e847960b331ef900b1385ddef44be8a8007e568f"
+        }
+      ]
+    },
+    "gpt-6.1-sol": {
+      "languages": {
+        "sql": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 12746,
+            "total_tokens": 149449
+          },
+          "token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 12746,
+            "total_tokens": 149449
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 11555,
+              "total_tokens": 138743
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 11555,
+              "total_tokens": 138743
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "sqlp": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 12859,
+            "total_tokens": 150972
+          },
+          "token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 12859,
+            "total_tokens": 150972
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 11828,
+              "total_tokens": 140336
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 11828,
+              "total_tokens": 140336
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "natsql": {
+          "generated": 188,
+          "correct": 184,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 147983,
+            "output_tokens": 13074,
+            "total_tokens": 161057
+          },
+          "token_usage": null,
+          "unobserved_api_attempts": 1,
+          "received_response_calls": 47,
+          "api_token_usage_complete": false,
+          "usage_unknown_batches": 0,
+          "errors": {
+            "conversion_rejected": 4
+          },
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 137748,
+              "output_tokens": 11698,
+              "total_tokens": 149446
+            },
+            "unobserved_api_attempts": 1,
+            "received_response_calls": 44,
+            "api_token_usage_complete": false,
+            "token_usage": null
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 0
+          }
+        }
+      },
+      "natsql_contrast_rescoring": {
+        "attempts": 188,
+        "correct": 184,
+        "primary_match_contrast_mismatch": 0
+      },
+      "accounting_binding_scope": "strict ledger and artifact validation",
+      "natsql_recovery_manifest_bindings": [
+        {
+          "manifest": "/home/ryanh/sql-p/resources/experiments/scale-study-2026-11-16/multi-model/natsql-controls/sol/runs/request-00043/transport-recovery.json",
+          "sha256": "dde640d2673efdc226ebd0772ee40b928f0a74f9ecd917914875603c5f019c01"
+        }
+      ]
+    },
+    "gpt-6-astra": {
+      "languages": {
+        "sql": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 12441,
+            "total_tokens": 149144
+          },
+          "token_usage": {
+            "input_tokens": 136703,
+            "output_tokens": 12441,
+            "total_tokens": 149144
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 11250,
+              "total_tokens": 138438
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 127188,
+              "output_tokens": 11250,
+              "total_tokens": 138438
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "sqlp": {
+          "generated": 188,
+          "correct": 188,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 11285,
+            "total_tokens": 149398
+          },
+          "token_usage": {
+            "input_tokens": 138113,
+            "output_tokens": 11285,
+            "total_tokens": 149398
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {},
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 184,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 176,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 10362,
+              "total_tokens": 138870
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 128508,
+              "output_tokens": 10362,
+              "total_tokens": 138870
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 4
+          }
+        },
+        "natsql": {
+          "generated": 188,
+          "correct": 183,
+          "batches": 47,
+          "known_response_token_usage": {
+            "input_tokens": 147983,
+            "output_tokens": 14209,
+            "total_tokens": 162192
+          },
+          "token_usage": {
+            "input_tokens": 147983,
+            "output_tokens": 14209,
+            "total_tokens": 162192
+          },
+          "unobserved_api_attempts": 0,
+          "received_response_calls": 47,
+          "api_token_usage_complete": true,
+          "usage_unknown_batches": 0,
+          "errors": {
+            "conversion_rejected": 4,
+            "wrong_answer": 1
+          },
+          "common_reference_passed": {
+            "generated": 184,
+            "correct": 183,
+            "usage_accounting": "No per-question usage allocation; use complete reference-passed batches below"
+          },
+          "reference_passed_whole_batches": {
+            "generated": 176,
+            "correct": 175,
+            "batches": 44,
+            "known_response_token_usage": {
+              "input_tokens": 137748,
+              "output_tokens": 12752,
+              "total_tokens": 150500
+            },
+            "unobserved_api_attempts": 0,
+            "received_response_calls": 44,
+            "api_token_usage_complete": true,
+            "token_usage": {
+              "input_tokens": 137748,
+              "output_tokens": 12752,
+              "total_tokens": 150500
+            }
+          },
+          "reference_preflight_failed_targets": {
+            "generated": 4,
+            "correct": 0
+          }
+        }
+      },
+      "natsql_contrast_rescoring": {
+        "attempts": 188,
+        "correct": 183,
+        "primary_match_contrast_mismatch": 0
+      },
+      "accounting_binding_scope": "strict ledger and artifact validation",
+      "natsql_recovery_manifest_bindings": []
+    }
+  },
+  "converter_profile": {
+    "network_profile": "enlarged-indexed",
+    "literal_profile": "preserved",
+    "use_from_info": false,
+    "upstream_commit": "dcd716fc9b920419cf838e490aad4a6f3b4fd231"
+  },
+  "model_calls_during_analysis": 0,
+  "known_new_natsql_response_token_usage": {
+    "input_tokens": 443949,
+    "output_tokens": 57891,
+    "total_tokens": 501840
+  },
+  "new_natsql_api_token_usage": null,
+  "new_natsql_unobserved_api_attempts": 2,
+  "reference_coverage": {
+    "preflight_supplied": true,
+    "common_reference_case_ids": [
+      "clinical-0005",
+      "clinical-0006",
+      "clinical-0007",
+      "clinical-0008",
+      "clinical-0061",
+      "clinical-0062",
+      "clinical-0063",
+      "clinical-0064",
+      "clinical-0065",
+      "clinical-0066",
+      "clinical-0067",
+      "clinical-0068",
+      "clinical-0125",
+      "clinical-0126",
+      "clinical-0127",
+      "clinical-0128",
+      "clinical-0185",
+      "clinical-0186",
+      "clinical-0187",
+      "clinical-0188",
+      "clinical-0241",
+      "clinical-0242",
+      "clinical-0243",
+      "clinical-0244",
+      "clinical-0245",
+      "clinical-0246",
+      "clinical-0247",
+      "clinical-0248",
+      "commerce-0001",
+      "commerce-0002",
+      "commerce-0003",
+      "commerce-0004",
+      "commerce-0005",
+      "commerce-0006",
+      "commerce-0007",
+      "commerce-0008",
+      "commerce-0009",
+      "commerce-0010",
+      "commerce-0011",
+      "commerce-0012",
+      "commerce-0013",
+      "commerce-0014",
+      "commerce-0015",
+      "commerce-0016",
+      "commerce-0017",
+      "commerce-0018",
+      "commerce-0019",
+      "commerce-0020",
+      "commerce-0061",
+      "commerce-0062",
+      "commerce-0063",
+      "commerce-0064",
+      "commerce-0065",
+      "commerce-0066",
+      "commerce-0067",
+      "commerce-0068",
+      "commerce-0069",
+      "commerce-0070",
+      "commerce-0071",
+      "commerce-0072",
+      "commerce-0073",
+      "commerce-0074",
+      "commerce-0075",
+      "commerce-0076",
+      "commerce-0078",
+      "commerce-0079",
+      "commerce-0080",
+      "commerce-0081",
+      "commerce-0083",
+      "commerce-0121",
+      "commerce-0122",
+      "commerce-0123",
+      "commerce-0124",
+      "commerce-0125",
+      "commerce-0126",
+      "commerce-0127",
+      "commerce-0128",
+      "commerce-0129",
+      "commerce-0130",
+      "commerce-0131",
+      "commerce-0132",
+      "commerce-0133",
+      "commerce-0134",
+      "commerce-0135",
+      "commerce-0136",
+      "commerce-0138",
+      "commerce-0139",
+      "commerce-0140",
+      "commerce-0181",
+      "commerce-0182",
+      "commerce-0183",
+      "commerce-0184",
+      "commerce-0185",
+      "commerce-0186",
+      "commerce-0187",
+      "commerce-0188",
+      "commerce-0189",
+      "commerce-0190",
+      "commerce-0191",
+      "commerce-0192",
+      "commerce-0193",
+      "commerce-0194",
+      "commerce-0195",
+      "commerce-0196",
+      "commerce-0197",
+      "commerce-0198",
+      "commerce-0199",
+      "commerce-0200",
+      "commerce-0241",
+      "commerce-0242",
+      "commerce-0243",
+      "commerce-0244",
+      "commerce-0245",
+      "commerce-0246",
+      "commerce-0247",
+      "commerce-0248",
+      "logistics-0001",
+      "logistics-0002",
+      "logistics-0003",
+      "logistics-0004",
+      "logistics-0005",
+      "logistics-0006",
+      "logistics-0007",
+      "logistics-0008",
+      "logistics-0013",
+      "logistics-0014",
+      "logistics-0015",
+      "logistics-0016",
+      "logistics-0065",
+      "logistics-0066",
+      "logistics-0067",
+      "logistics-0068",
+      "logistics-0121",
+      "logistics-0122",
+      "logistics-0123",
+      "logistics-0124",
+      "logistics-0125",
+      "logistics-0126",
+      "logistics-0127",
+      "logistics-0128",
+      "logistics-0129",
+      "logistics-0130",
+      "logistics-0131",
+      "logistics-0132",
+      "logistics-0185",
+      "logistics-0186",
+      "logistics-0187",
+      "logistics-0188",
+      "logistics-0189",
+      "logistics-0190",
+      "logistics-0191",
+      "logistics-0192",
+      "logistics-0245",
+      "logistics-0246",
+      "logistics-0247",
+      "logistics-0248",
+      "research-0001",
+      "research-0002",
+      "research-0003",
+      "research-0004",
+      "research-0005",
+      "research-0006",
+      "research-0007",
+      "research-0008",
+      "research-0065",
+      "research-0066",
+      "research-0067",
+      "research-0068",
+      "research-0121",
+      "research-0122",
+      "research-0123",
+      "research-0124",
+      "research-0125",
+      "research-0126",
+      "research-0127",
+      "research-0128",
+      "research-0185",
+      "research-0186",
+      "research-0187",
+      "research-0188",
+      "research-0245",
+      "research-0246",
+      "research-0247",
+      "research-0248"
+    ],
+    "common_reference_case_count": 184,
+    "reference_preflight_failed_ids": [
+      "commerce-0077",
+      "commerce-0082",
+      "commerce-0084",
+      "commerce-0137"
+    ],
+    "clean_whole_group_count": 44,
+    "clean_whole_group_question_count": 176,
+    "frozen_evidence": {
+      "report.json": "07d0038c8a3d111914823514c34b5fd90aee213b2e090096b4ea17585fd4578d",
+      "coverage-summary.json": "41ff845cc844fca4f35f31d7cc42d261f085245b94e631870c82cdeb42a78089",
+      "timeout-review.json": "1c23ca77be9f816cf394c986c599b0ffaf7b0d6a606ac5732f2dd1d5f8faa239"
+    }
+  },
+  "limitations": [
+    "Post-hoc structural subset selected without consulting model outcomes",
+    "Original complete B4 groups, public facts and settings are matched exactly",
+    "Full 1000-question SQL/SQLP totals cannot be compared to this smaller subset",
+    "The indexed enlargement profile requires exact official-network equivalence validation",
+    "Structural eligibility does not guarantee converter coverage; report prepared-backend failures separately",
+    "This measures the model plus declared converter profile, not NatSQL syntax in isolation",
+    "All original tables, relationships and rows remain supplied",
+    "Same questions and models are correlated, not new independent questions"
+  ]
+}

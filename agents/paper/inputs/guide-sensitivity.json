@@ -1,0 +1,2160 @@
+{
+  "actual_validated_calls": 108,
+  "base_analyzer_sha256": "0d1f4fcedd464dac0a4fca8fbdf7fcdb33d1dc4d2e34525770b535c0f19c8d13",
+  "complete": true,
+  "control_summary_sha256": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+  "cost": {
+    "all_work_including_prior_estimate_usd": 16.508971,
+    "conservative_upper_usd_including_prior": 79.204854,
+    "incremental_estimate_usd": 0.535234,
+    "ledger_incremental_estimate_usd": 0.535234,
+    "pricing_source": "https://developers.openai.com/api/docs/pricing",
+    "status": "usage_based_estimate_not_invoice"
+  },
+  "design_sha256": "1256e360f236d26b74ced87f9940699e82c1cba9b23a9c7a7ceb0e19da84dc51",
+  "failures": [
+    {
+      "case_id": "ch-dev-06",
+      "correct": false,
+      "error": {
+        "code": "timeout",
+        "message": "interrupted",
+        "stage": "execute"
+      },
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 516,
+      "report": "guide-v3-luna-natsql-r0",
+      "sql": "select distinct customer.email from artist join invoice join customer join track join album where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   ",
+      "status": "error",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 583,
+        "total_tokens": 2557
+      }
+    }
+  ],
+  "guide_sha256": {
+    "natsql": "140e73af8e5768fcdf79365616453a64f09651c5da1419dcd8705092e772124e"
+  },
+  "human_interpretation_review": "pending",
+  "interpretation": [
+    "Post-hoc generic guide clarification after observing three Luna timeouts; not a blind ranking",
+    "Same twelve questions, approved facts, two unrelated examples, models/settings, and primary five-second budget",
+    "Paired SQL/SQLP controls are reused explicitly from the complete V2 comparison; no new paired calls claimed",
+    "Every V3 output/failure retained; V2 scores and provider records remain unchanged",
+    "No trained-model or full linguistic/value-recovery pipeline reproduction is claimed",
+    "Guides have different lengths; total usage includes those costs, rather than isolating syntax"
+  ],
+  "kind": "validated_posthoc_natsql_guide_sensitivity",
+  "kit_sha256": "79860c67387454f534bdd957c9e9043172a7014e5f5d02c541c24aa9482440ea",
+  "natsql_models": {
+    "gpt-6-astra": {
+      "attempts": 36,
+      "compile_failures": 0,
+      "convert_failures": 0,
+      "correct": 36,
+      "estimated_micro_usd": 442219,
+      "execution_failures": 0,
+      "execution_ok": 36,
+      "generation_failures": 0,
+      "input_tokens": 71091,
+      "nonreasoning_output_tokens": 1024,
+      "output_tokens": 1961,
+      "reasoning_tokens": 937,
+      "source_bytes": 3720,
+      "timeout_failures": 0,
+      "total_tokens": 73052,
+      "wrong_answers": 0
+    },
+    "gpt-6-luna": {
+      "attempts": 36,
+      "compile_failures": 0,
+      "convert_failures": 0,
+      "correct": 35,
+      "estimated_micro_usd": 8468,
+      "execution_failures": 1,
+      "execution_ok": 35,
+      "generation_failures": 0,
+      "input_tokens": 71091,
+      "nonreasoning_output_tokens": 1127,
+      "output_tokens": 10014,
+      "reasoning_tokens": 8887,
+      "source_bytes": 3999,
+      "timeout_failures": 1,
+      "total_tokens": 81105,
+      "wrong_answers": 0
+    },
+    "gpt-6.1-sol": {
+      "attempts": 36,
+      "compile_failures": 0,
+      "convert_failures": 0,
+      "correct": 36,
+      "estimated_micro_usd": 84547,
+      "execution_failures": 0,
+      "execution_ok": 36,
+      "generation_failures": 0,
+      "input_tokens": 71091,
+      "nonreasoning_output_tokens": 1005,
+      "output_tokens": 2043,
+      "reasoning_tokens": 1038,
+      "source_bytes": 3813,
+      "timeout_failures": 0,
+      "total_tokens": 73134,
+      "wrong_answers": 0
+    }
+  },
+  "planned_calls": 108,
+  "planned_reports": 9,
+  "queen_case": [
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 124,
+      "report": "guide-v3-sol-natsql-r0",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 153,
+        "total_tokens": 2127
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 107,
+      "report": "guide-v3-sol-natsql-r1",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 136,
+        "total_tokens": 2110
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 154,
+      "report": "guide-v3-sol-natsql-r2",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 183,
+        "total_tokens": 2157
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": false,
+      "error": {
+        "code": "timeout",
+        "message": "interrupted",
+        "stage": "execute"
+      },
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 516,
+      "report": "guide-v3-luna-natsql-r0",
+      "returned_rows": null,
+      "sql": "select distinct customer.email from artist join invoice join customer join track join album where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   ",
+      "status": "error",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 583,
+        "total_tokens": 2557
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 1368,
+      "report": "guide-v3-luna-natsql-r1",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 1397,
+        "total_tokens": 3371
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId = InvoiceLine.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 1358,
+      "report": "guide-v3-luna-natsql-r2",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Album.ArtistId = Artist.ArtistId join Track on Track.AlbumId = Album.AlbumId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId join Invoice on Invoice.InvoiceId = InvoiceLine.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 1425,
+        "total_tokens": 3399
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 28,
+      "report": "guide-v3-astra-natsql-r0",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 57,
+        "total_tokens": 2031
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 48,
+      "report": "guide-v3-astra-natsql-r1",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 77,
+        "total_tokens": 2051
+      }
+    },
+    {
+      "conversion_ok": true,
+      "correct": true,
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+      "reasoning_tokens": 91,
+      "report": "guide-v3-astra-natsql-r2",
+      "returned_rows": 15,
+      "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+      "status": "ok",
+      "usage": {
+        "input_tokens": 1974,
+        "output_tokens": 120,
+        "total_tokens": 2094
+      }
+    }
+  ],
+  "repetitions": 3,
+  "report_status_counts": {
+    "validated_complete": 9
+  },
+  "reports": [
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "d5619656f2eb4524841f6a94ee9400e45b7dcdd78a5c66e4d4ac8f7c70d14a90",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 66899,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 351,
+        "output_tokens": 767,
+        "reasoning_tokens": 416,
+        "source_bytes": 1333,
+        "timeout_failures": 0,
+        "total_tokens": 24464,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6.1-sol",
+      "name": "guide-v3-sol-natsql-r0",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 26,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 27,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 46,
+            "total_tokens": 2016
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title FROM Track WHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 20,
+            "total_tokens": 1990
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 26,
+            "total_tokens": 2005
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName FROM Customer WHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 21,
+            "total_tokens": 1995
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 124,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 153,
+            "total_tokens": 2127
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name FROM InvoiceLine WHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 39,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 67,
+            "total_tokens": 2047
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 73,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 108,
+            "total_tokens": 2080
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Invoice.CustomerId = Customer.CustomerId AND Customer.SupportRepId = Employee.EmployeeId AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 110,
+          "sql": "select invoice.invoiceid from Employee join Customer on Customer.SupportRepId = Employee.EmployeeId join Invoice on Invoice.CustomerId = Customer.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 167,
+            "total_tokens": 2139
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 43,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 75,
+            "total_tokens": 2056
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 25,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 33,
+            "total_tokens": 2007
+          }
+        }
+      },
+      "plan_sha256": "815e20e789db20b59b7446dedcac25a201a2d7aaedaca0b1ebf49b8c8fecd85a",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 124,
+          "report": "guide-v3-sol-natsql-r0",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 153,
+            "total_tokens": 2127
+          }
+        }
+      ],
+      "repetition": 0,
+      "report_sha256": "ea01f6927577c4065a95130e5034882f4cf091b2cca19d16d5e47c2e240eb2c8",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "9fb9fc9464a7f810a48b30b249f2c8e7ff511778b245992cd2e2c911422b6ce8",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 7904,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 328,
+        "output_tokens": 546,
+        "reasoning_tokens": 218,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 24243,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6.1-sol",
+      "name": "guide-v3-sol-natsql-r1",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 26,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 25,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 44,
+            "total_tokens": 2014
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title FROM Track WHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 20,
+            "total_tokens": 1990
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country FROM Invoice WHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 24,
+            "total_tokens": 2003
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 23,
+            "total_tokens": 1997
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 107,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 136,
+            "total_tokens": 2110
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 28,
+            "total_tokens": 2008
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 39,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 74,
+            "total_tokens": 2046
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 47,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 87,
+            "total_tokens": 2059
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 0,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 30,
+            "total_tokens": 2011
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email FROM Customer WHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 23,
+            "total_tokens": 1999
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds FROM Track WHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 31,
+            "total_tokens": 2005
+          }
+        }
+      },
+      "plan_sha256": "5d04dbcc99381bcb0488f89dd503f6b719fc5831678a952f7b0d33f7abfa2760",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 107,
+          "report": "guide-v3-sol-natsql-r1",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 136,
+            "total_tokens": 2110
+          }
+        }
+      ],
+      "repetition": 1,
+      "report_sha256": "b9e0e7a38fb1c66ba194b1147e179aedd908205970806ae834ea5915396dd24b",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "52e2604dfc4c338c1116962b64981f297a38b7b3f99ccff937bae75bd5eda094",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 9744,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 326,
+        "output_tokens": 730,
+        "reasoning_tokens": 404,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 24427,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6.1-sol",
+      "name": "guide-v3-sol-natsql-r2",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email FROM Customer WHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 24,
+            "total_tokens": 1999
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 32,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 51,
+            "total_tokens": 2021
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title FROM Track WHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 20,
+            "total_tokens": 1990
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country FROM Invoice WHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 24,
+            "total_tokens": 2003
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 23,
+            "total_tokens": 1997
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 154,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 183,
+            "total_tokens": 2157
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 28,
+            "total_tokens": 2008
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name FROM Album WHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 40,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 73,
+            "total_tokens": 2045
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 178,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 218,
+            "total_tokens": 2190
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 0,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 30,
+            "total_tokens": 2011
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 25,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds FROM Track WHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 31,
+            "total_tokens": 2005
+          }
+        }
+      },
+      "plan_sha256": "6a487634ab4484a5f3fd3c4ecd99617edede1916e3a14dd446576fa6bc693c54",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 154,
+          "report": "guide-v3-sol-natsql-r2",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 183,
+            "total_tokens": 2157
+          }
+        }
+      ],
+      "repetition": 2,
+      "report_sha256": "2756359218a7dfd86a2237a2b9153f402521bbc240f629eb254e12efed273aae",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [
+        {
+          "case_id": "ch-dev-06",
+          "correct": false,
+          "error": {
+            "code": "timeout",
+            "message": "interrupted",
+            "stage": "execute"
+          },
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 516,
+          "report": "guide-v3-luna-natsql-r0",
+          "sql": "select distinct customer.email from artist join invoice join customer join track join album where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   ",
+          "status": "error",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 583,
+            "total_tokens": 2557
+          }
+        }
+      ],
+      "journal_sha256": "0137096d0c782320cbe6c75236a36844acb00f426a398e7f7261056cb77898a2",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 11,
+        "estimated_micro_usd": 4401,
+        "execution_failures": 1,
+        "execution_ok": 11,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 392,
+        "output_tokens": 2870,
+        "reasoning_tokens": 2478,
+        "source_bytes": 1401,
+        "timeout_failures": 1,
+        "total_tokens": 26567,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-luna",
+      "name": "guide-v3-luna-natsql-r0",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 33,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 61,
+            "total_tokens": 2036
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title\nFROM Album\nWHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 336,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 357,
+            "total_tokens": 2327
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 190,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 214,
+            "total_tokens": 2184
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 61,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 89,
+            "total_tokens": 2068
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 151,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 176,
+            "total_tokens": 2150
+          }
+        },
+        "ch-dev-06": {
+          "correct": false,
+          "error": {
+            "code": "timeout",
+            "message": "interrupted",
+            "stage": "execute"
+          },
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 516,
+          "sql": "select distinct customer.email from artist join invoice join customer join track join album where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   ",
+          "status": "error",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 583,
+            "total_tokens": 2557
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 459,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 489,
+            "total_tokens": 2469
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 258,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 293,
+            "total_tokens": 2265
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 133,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 173,
+            "total_tokens": 2145
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Album.AlbumId = 1;",
+          "reasoning_tokens": 152,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Album join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  album.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 184,
+            "total_tokens": 2165
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 94,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 121,
+            "total_tokens": 2097
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 95,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 130,
+            "total_tokens": 2104
+          }
+        }
+      },
+      "plan_sha256": "4b719b7a6fcc95181cccdb7fe804aa4bb428c2a05ff19510dd335b3a78d284c8",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": false,
+          "error": {
+            "code": "timeout",
+            "message": "interrupted",
+            "stage": "execute"
+          },
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 516,
+          "report": "guide-v3-luna-natsql-r0",
+          "returned_rows": null,
+          "sql": "select distinct customer.email from artist join invoice join customer join track join album where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   ",
+          "status": "error",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 583,
+            "total_tokens": 2557
+          }
+        }
+      ],
+      "repetition": 0,
+      "report_sha256": "799b166bf49dbb5411dd899d1920ee3533b6995553947d2abe72d2239d070e90",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "53061d612fb60b6c11e33c7bbb7709bcd951e460214bbdd65308406c207bcf70",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 2304,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 354,
+        "output_tokens": 4112,
+        "reasoning_tokens": 3758,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 27809,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-luna",
+      "name": "guide-v3-luna-natsql-r1",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 24,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 52,
+            "total_tokens": 2027
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title\nFROM Album\nWHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 337,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 358,
+            "total_tokens": 2328
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 87,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 111,
+            "total_tokens": 2081
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 52,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 80,
+            "total_tokens": 2059
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 62,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 87,
+            "total_tokens": 2061
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 1368,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 1397,
+            "total_tokens": 3371
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 282,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 312,
+            "total_tokens": 2292
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 1125,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 1160,
+            "total_tokens": 3132
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 117,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 157,
+            "total_tokens": 2129
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Album.AlbumId = 1;",
+          "reasoning_tokens": 164,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Album join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  album.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 196,
+            "total_tokens": 2177
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 71,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 98,
+            "total_tokens": 2074
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 69,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 104,
+            "total_tokens": 2078
+          }
+        }
+      },
+      "plan_sha256": "0bd311a6ec7d9fa9595c3a6b92f91a5c65d29c6accac7a4a604fa2e8ed46d26d",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 1368,
+          "report": "guide-v3-luna-natsql-r1",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 1397,
+            "total_tokens": 3371
+          }
+        }
+      ],
+      "repetition": 1,
+      "report_sha256": "9d9c1e38dac694d69af633c8bdc39897531e9dc41c0f42b64cb7c080fdcdffe5",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "b2ccb610c1f143e373e7de9ffc0e28b62b98e8a7d565df214ee89576ae10df1e",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 1763,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 381,
+        "output_tokens": 3032,
+        "reasoning_tokens": 2651,
+        "source_bytes": 1358,
+        "timeout_failures": 0,
+        "total_tokens": 26729,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-luna",
+      "name": "guide-v3-luna-natsql-r2",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 22,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 50,
+            "total_tokens": 2025
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title\nFROM Album\nWHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 164,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 185,
+            "total_tokens": 2155
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 66,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 90,
+            "total_tokens": 2060
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 68,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 96,
+            "total_tokens": 2075
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 73,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 98,
+            "total_tokens": 2072
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId = InvoiceLine.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 1358,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Album.ArtistId = Artist.ArtistId join Track on Track.AlbumId = Album.AlbumId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId join Invoice on Invoice.InvoiceId = InvoiceLine.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 1425,
+            "total_tokens": 3399
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 201,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 231,
+            "total_tokens": 2211
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Genre.Name = 'Classical';",
+          "reasoning_tokens": 273,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 298,
+            "total_tokens": 2270
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 86,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 126,
+            "total_tokens": 2098
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 233,
+          "sql": "select invoice.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 264,
+            "total_tokens": 2245
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 60,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 87,
+            "total_tokens": 2063
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 47,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 82,
+            "total_tokens": 2056
+          }
+        }
+      },
+      "plan_sha256": "37e0ec8b43ba7b4047bf3893a56db0ae09f5d736740000cef8c56066dec52db8",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId = InvoiceLine.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 1358,
+          "report": "guide-v3-luna-natsql-r2",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Album.ArtistId = Artist.ArtistId join Track on Track.AlbumId = Album.AlbumId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId join Invoice on Invoice.InvoiceId = InvoiceLine.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 1425,
+            "total_tokens": 3399
+          }
+        }
+      ],
+      "repetition": 2,
+      "report_sha256": "a2159d73ffd2559ca33490ce2bf33b26922a20b1bebe7fa1563a9ced7849e304",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "6b1097f4f0a3af8fd9bf5c3c295b39290cf775d3444a4f8d04ff55fb64f1af87",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 326227,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 342,
+        "output_tokens": 602,
+        "reasoning_tokens": 260,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 24299,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-astra",
+      "name": "guide-v3-astra-natsql-r0",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 26,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 0,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 17,
+            "total_tokens": 1987
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 22,
+            "total_tokens": 1992
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 26,
+            "total_tokens": 2005
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 25,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 50,
+            "total_tokens": 2024
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 28,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 57,
+            "total_tokens": 2031
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 34,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 64,
+            "total_tokens": 2044
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 38,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 73,
+            "total_tokens": 2045
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 58,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 98,
+            "total_tokens": 2070
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 35,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 67,
+            "total_tokens": 2048
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 42,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 69,
+            "total_tokens": 2045
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 33,
+            "total_tokens": 2007
+          }
+        }
+      },
+      "plan_sha256": "91635c4e061fd7b2ae031a20c91a414493f67f57160bf2a80d9d715d55ba5afe",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 28,
+          "report": "guide-v3-astra-natsql-r0",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 57,
+            "total_tokens": 2031
+          }
+        }
+      ],
+      "repetition": 0,
+      "report_sha256": "e87c57282be31691909f4b835335977e01b3958847c389803c73d90e408706dd",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "d6a4e9d2fcbabffa6000b8ce532792478cf148aca6e9168920a1a4acfbea92d4",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 53971,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 340,
+        "output_tokens": 599,
+        "reasoning_tokens": 259,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 24296,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-astra",
+      "name": "guide-v3-astra-natsql-r1",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 26,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 0,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 17,
+            "total_tokens": 1987
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 22,
+            "total_tokens": 1992
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 26,
+            "total_tokens": 2005
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 37,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 62,
+            "total_tokens": 2036
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 48,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 77,
+            "total_tokens": 2051
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 52,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 82,
+            "total_tokens": 2062
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 49,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 84,
+            "total_tokens": 2056
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 37,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 77,
+            "total_tokens": 2049
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 0,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 30,
+            "total_tokens": 2011
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 36,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 63,
+            "total_tokens": 2039
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 33,
+            "total_tokens": 2007
+          }
+        }
+      },
+      "plan_sha256": "362b82d35a2c4c122b506811abe8d37eba72eddc0345abedf5b8713bddccbe88",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 48,
+          "report": "guide-v3-astra-natsql-r1",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 77,
+            "total_tokens": 2051
+          }
+        }
+      ],
+      "repetition": 1,
+      "report_sha256": "a3e7c6281942adfedd16b2e764b508ed6910f643f68637ff6a6320efc5f81ef3",
+      "status": "validated_complete"
+    },
+    {
+      "api_calls": 12,
+      "failures": [],
+      "journal_sha256": "1b74e8552edb58f95cfc604823c7068a484e08ca450ac64889a0da7bbb248d7c",
+      "metrics": {
+        "attempts": 12,
+        "compile_failures": 0,
+        "convert_failures": 0,
+        "correct": 12,
+        "estimated_micro_usd": 62021,
+        "execution_failures": 0,
+        "execution_ok": 12,
+        "generation_failures": 0,
+        "input_tokens": 23697,
+        "nonreasoning_output_tokens": 342,
+        "output_tokens": 760,
+        "reasoning_tokens": 418,
+        "source_bytes": 1240,
+        "timeout_failures": 0,
+        "total_tokens": 24457,
+        "wrong_answers": 0
+      },
+      "model": "gpt-6-astra",
+      "name": "guide-v3-astra-natsql-r2",
+      "per_case": {
+        "ch-dev-01": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Customer.LastName, Customer.Email\nFROM Customer\nWHERE Customer.Country = 'Canada';",
+          "reasoning_tokens": 0,
+          "sql": "select customer.firstname , customer.lastname , customer.email from Customer where  customer.country = \"Canada\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1975,
+            "output_tokens": 26,
+            "total_tokens": 2001
+          }
+        },
+        "ch-dev-02": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Album.Title FROM Album WHERE Artist.Name = 'AC/DC';",
+          "reasoning_tokens": 0,
+          "sql": "select album.title from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"AC/DC\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 17,
+            "total_tokens": 1987
+          }
+        },
+        "ch-dev-03": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Album.Title\nFROM Track\nWHERE Artist.Name = 'Iron Maiden';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , album.title from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId where  artist.name = \"Iron Maiden\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1970,
+            "output_tokens": 22,
+            "total_tokens": 1992
+          }
+        },
+        "ch-dev-04": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId, Customer.FirstName, Customer.Country\nFROM Invoice\nWHERE Customer.Country = 'France';",
+          "reasoning_tokens": 0,
+          "sql": "select invoice.invoiceid , customer.firstname , customer.country from Customer join Invoice on Customer.CustomerId = Invoice.CustomerId where  customer.country = \"France\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1979,
+            "output_tokens": 26,
+            "total_tokens": 2005
+          }
+        },
+        "ch-dev-05": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.FirstName, Employee.FirstName\nFROM Customer\nWHERE Customer.Country = 'Brazil';",
+          "reasoning_tokens": 41,
+          "sql": "select customer.firstname , employee.firstname from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"Brazil\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 66,
+            "total_tokens": 2040
+          }
+        },
+        "ch-dev-06": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 91,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 120,
+            "total_tokens": 2094
+          }
+        },
+        "ch-dev-07": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name\nFROM InvoiceLine\nWHERE InvoiceLine.TrackId = Track.TrackId AND Genre.Name = 'Jazz';",
+          "reasoning_tokens": 39,
+          "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId join InvoiceLine on InvoiceLine.TrackId = Track.TrackId where  genre.name = \"Jazz\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1980,
+            "output_tokens": 69,
+            "total_tokens": 2049
+          }
+        },
+        "ch-dev-08": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Album.Title, Artist.Name\nFROM Album\nWHERE Album.AlbumId IN Track.AlbumId AND Genre.Name = 'Classical';",
+          "reasoning_tokens": 56,
+          "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  album.albumid in (select track.albumid from Track join Genre on Track.GenreId = Genre.GenreId where  genre.name = \"Classical\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 91,
+            "total_tokens": 2063
+          }
+        },
+        "ch-dev-09": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Invoice.InvoiceId\nFROM Invoice\nWHERE Invoice.BillingCountry = 'USA' AND Employee.FirstName = 'Jane' AND Employee.LastName = 'Peacock';",
+          "reasoning_tokens": 86,
+          "sql": "select invoice.invoiceid from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId join Invoice on Customer.CustomerId = Invoice.CustomerId where  invoice.billingcountry = \"USA\" and employee.firstname = \"Jane\" and employee.lastname = \"Peacock\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 126,
+            "total_tokens": 2098
+          }
+        },
+        "ch-dev-10": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT InvoiceLine.InvoiceId, Track.Name, InvoiceLine.Quantity\nFROM InvoiceLine\nWHERE Track.AlbumId = 1;",
+          "reasoning_tokens": 63,
+          "sql": "select invoiceline.invoiceid , track.name , invoiceline.quantity from Track join InvoiceLine on Track.TrackId = InvoiceLine.TrackId where  track.albumid = 1  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1981,
+            "output_tokens": 95,
+            "total_tokens": 2076
+          }
+        },
+        "ch-dev-11": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Customer.Email\nFROM Customer\nWHERE Customer.Country = 'USA' AND Employee.Country = 'USA';",
+          "reasoning_tokens": 42,
+          "sql": "select customer.email from Employee join Customer on Employee.EmployeeId = Customer.SupportRepId where  customer.country = \"USA\" and employee.country = \"USA\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1976,
+            "output_tokens": 69,
+            "total_tokens": 2045
+          }
+        },
+        "ch-dev-12": {
+          "correct": true,
+          "error": null,
+          "query": "SELECT Track.Name, Track.Milliseconds\nFROM Track\nWHERE Genre.Name = 'Jazz' AND MediaType.Name = 'MPEG audio file';",
+          "reasoning_tokens": 0,
+          "sql": "select track.name , track.milliseconds from Genre join Track on Genre.GenreId = Track.GenreId join MediaType on Track.MediaTypeId = MediaType.MediaTypeId where  genre.name = \"Jazz\" and mediatype.name = \"MPEG audio file\"  ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 33,
+            "total_tokens": 2007
+          }
+        }
+      },
+      "plan_sha256": "08ace084ebb1e64bfcf64e1af41f4dcefb8541ab63bf97ddc10708fe2ff8d5e9",
+      "queen_case": [
+        {
+          "conversion_ok": true,
+          "correct": true,
+          "error": null,
+          "query": "SELECT DISTINCT Customer.Email\nFROM Customer\nWHERE Customer.CustomerId IN Invoice.CustomerId AND Artist.Name = 'Queen';",
+          "reasoning_tokens": 91,
+          "report": "guide-v3-astra-natsql-r2",
+          "returned_rows": 15,
+          "sql": "select distinct customer.email from Customer where  customer.customerid in (select invoice.customerid from Artist join Album on Artist.ArtistId = Album.ArtistId join Track on Album.AlbumId = Track.AlbumId join InvoiceLine on Track.TrackId = InvoiceLine.TrackId join Invoice on InvoiceLine.InvoiceId = Invoice.InvoiceId where  artist.name = \"Queen\"  )   ",
+          "status": "ok",
+          "usage": {
+            "input_tokens": 1974,
+            "output_tokens": 120,
+            "total_tokens": 2094
+          }
+        }
+      ],
+      "repetition": 2,
+      "report_sha256": "2808718d76aa9a839ef8b7cd73e05f1f46b4d631dabbd4488af09be34e7365d6",
+      "status": "validated_complete"
+    }
+  ],
+  "reserved_question_calls": 0,
+  "scope": "exploratory_posthoc_NatSQL_guide_sensitivity",
+  "source_analyzer_sha256": "c81278dfb59c087a42e7699f2d6295896e3cc3db1f1fe4adc9dd6446a1fd859a",
+  "token_changes": {
+    "gpt-6-astra": {
+      "natsql_v3_vs_sql_control_total_token_change_pct": 13.017110677929388,
+      "natsql_v3_vs_v2_total_token_change_pct": 3.253710247349817,
+      "sqlp_control_vs_natsql_v3_total_token_change_pct": -11.231725346328647
+    },
+    "gpt-6-luna": {
+      "natsql_v3_vs_sql_control_total_token_change_pct": 22.411555179908227,
+      "natsql_v3_vs_v2_total_token_change_pct": 3.984768644947878,
+      "sqlp_control_vs_natsql_v3_total_token_change_pct": -17.873127427408917
+    },
+    "gpt-6.1-sol": {
+      "natsql_v3_vs_sql_control_total_token_change_pct": 12.749753330044399,
+      "natsql_v3_vs_v2_total_token_change_pct": 2.774030354131529,
+      "sqlp_control_vs_natsql_v3_total_token_change_pct": -11.02770257335849
+    }
+  },
+  "unique_questions": 12,
+  "validated_reports": 9,
+  "version": 1
+}

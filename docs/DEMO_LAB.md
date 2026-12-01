@@ -31,7 +31,9 @@ Open `http://127.0.0.1:8765/`. Stop with Ctrl+C. No API key, third-party Python
 package, JavaScript build, or external CDN is needed. Use a new output folder.
 The default bundle contains eleven **prepared synthetic scenarios**, including
 a deliberately introduced DISTINCT mistake, and no invented provider usage.
-Recorded bundles can be supplied separately; their claims remain labeled.
+To load the recorded paper walkthrough and token presets from a fresh clone, use
+`python3 -m tools.demo_server --bundle agents/demo/bundle.json --port 8765`
+after `make`. See the [teammate handoff](../agents/README.md).
 
 The server validates actual schema/types/keys/references, then privately freezes
 registered databases and the compiler. Later edits to the originals do not
@@ -59,7 +61,8 @@ SQL is editable through the same read-only answer scorer.
 The UTF-8 JSON bundle has version 1 and at most 100 scenarios. Every scenario has
 `id`, `question`, `column_count`, `catalog`, starting `sql`/`sqlp`, and `snapshots`.
 There is one `original` snapshot and up to three contrasts. Each snapshot supplies
-an absolute owner-registered `database` path and raw-scalar `expected_rows`.
+an owner-registered `database` path and raw-scalar `expected_rows`. The CLI
+resolves relative database paths from the directory containing the bundle.
 The browser never selects filesystem paths. See the generated bundle for a
 complete example and [the catalog contract](DATASET_CHECKS.md) for metadata.
 

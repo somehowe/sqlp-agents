@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "kind": "scale_textsql_summary",
+  "origin": "live",
+  "planned_unique_questions": 2034,
+  "planned_calls": 768,
+  "planned_outputs": 3034,
+  "completed": true,
+  "completed_calls": 768,
+  "observed_unique_questions": 2034,
+  "generated_outputs": 3034,
+  "supported_paired_correctness": {
+    "complete_pairs": 1000,
+    "both_correct": 939,
+    "sql_only_correct": 7,
+    "sqlp_only_correct": 51,
+    "both_incorrect": 3
+  },
+  "model": "gpt-6-luna",
+  "by_language": {
+    "public/sql": {
+      "generated": 1034,
+      "scoreable": 1032,
+      "correct": 828,
+      "gold_errors": 2,
+      "errors": {
+        "wrong_answer": 200,
+        "text_decoding": 4
+      },
+      "batches": 264,
+      "usage_known_batches": 264,
+      "token_usage": {
+        "input_tokens": 488163,
+        "output_tokens": 109283,
+        "total_tokens": 597446
+      }
+    },
+    "supported/sql": {
+      "generated": 1000,
+      "scoreable": 1000,
+      "correct": 946,
+      "gold_errors": 0,
+      "errors": {
+        "sqlite": 8,
+        "wrong_answer": 45,
+        "row_limit": 1
+      },
+      "batches": 252,
+      "usage_known_batches": 252,
+      "token_usage": {
+        "input_tokens": 725621,
+        "output_tokens": 221121,
+        "total_tokens": 946742
+      }
+    },
+    "supported/sqlp": {
+      "generated": 1000,
+      "scoreable": 1000,
+      "correct": 990,
+      "gold_errors": 0,
+      "errors": {
+        "wrong_answer": 10
+      },
+      "batches": 252,
+      "usage_known_batches": 252,
+      "token_usage": {
+        "input_tokens": 733181,
+        "output_tokens": 112303,
+        "total_tokens": 845484
+      }
+    }
+  },
+  "breakdowns": {
+    "dataset_language": {
+      "public/battle_death/sql": {
+        "generated": 16,
+        "scoreable": 16,
+        "correct": 14,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/car_1/sql": {
+        "generated": 92,
+        "scoreable": 92,
+        "correct": 62,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 30
+        }
+      },
+      "public/concert_singer/sql": {
+        "generated": 45,
+        "scoreable": 45,
+        "correct": 36,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 9
+        }
+      },
+      "public/course_teach/sql": {
+        "generated": 30,
+        "scoreable": 30,
+        "correct": 26,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "public/cre_Doc_Template_Mgt/sql": {
+        "generated": 84,
+        "scoreable": 84,
+        "correct": 70,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 14
+        }
+      },
+      "public/dog_kennels/sql": {
+        "generated": 82,
+        "scoreable": 82,
+        "correct": 67,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 15
+        }
+      },
+      "public/employee_hire_evaluation/sql": {
+        "generated": 38,
+        "scoreable": 38,
+        "correct": 34,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "public/flight_2/sql": {
+        "generated": 80,
+        "scoreable": 80,
+        "correct": 69,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 11
+        }
+      },
+      "public/museum_visit/sql": {
+        "generated": 18,
+        "scoreable": 18,
+        "correct": 15,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3
+        }
+      },
+      "public/network_1/sql": {
+        "generated": 56,
+        "scoreable": 56,
+        "correct": 51,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 5
+        }
+      },
+      "public/orchestra/sql": {
+        "generated": 40,
+        "scoreable": 40,
+        "correct": 37,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3
+        }
+      },
+      "public/pets_1/sql": {
+        "generated": 42,
+        "scoreable": 42,
+        "correct": 36,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 6
+        }
+      },
+      "public/poker_player/sql": {
+        "generated": 40,
+        "scoreable": 40,
+        "correct": 40,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "public/real_estate_properties/sql": {
+        "generated": 4,
+        "scoreable": 4,
+        "correct": 2,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/singer/sql": {
+        "generated": 30,
+        "scoreable": 30,
+        "correct": 30,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "public/student_transcripts_tracking/sql": {
+        "generated": 78,
+        "scoreable": 78,
+        "correct": 58,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 20
+        }
+      },
+      "public/tvshow/sql": {
+        "generated": 62,
+        "scoreable": 62,
+        "correct": 51,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 11
+        }
+      },
+      "public/voter_1/sql": {
+        "generated": 15,
+        "scoreable": 15,
+        "correct": 14,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "public/world_1/sql": {
+        "generated": 120,
+        "scoreable": 120,
+        "correct": 73,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 47
+        }
+      },
+      "public/wta_1/sql": {
+        "generated": 62,
+        "scoreable": 60,
+        "correct": 43,
+        "gold_errors": 2,
+        "errors": {
+          "wrong_answer": 13,
+          "text_decoding": 4
+        }
+      },
+      "supported/clinical/sql": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 244,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 6
+        }
+      },
+      "supported/clinical/sqlp": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 246,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "supported/commerce/sql": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 236,
+        "gold_errors": 0,
+        "errors": {
+          "sqlite": 3,
+          "wrong_answer": 10,
+          "row_limit": 1
+        }
+      },
+      "supported/commerce/sqlp": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 247,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3
+        }
+      },
+      "supported/logistics/sql": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 231,
+        "gold_errors": 0,
+        "errors": {
+          "sqlite": 4,
+          "wrong_answer": 15
+        }
+      },
+      "supported/logistics/sqlp": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 248,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/research/sql": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 235,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 14,
+          "sqlite": 1
+        }
+      },
+      "supported/research/sqlp": {
+        "generated": 250,
+        "scoreable": 250,
+        "correct": 249,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      }
+    },
+    "depth": {
+      "supported/sql/1": {
+        "generated": 200,
+        "scoreable": 200,
+        "correct": 200,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sql/2": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 159,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sql/3": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 158,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sql/4": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 150,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 8,
+          "row_limit": 1,
+          "sqlite": 1
+        }
+      },
+      "supported/sql/6": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 142,
+        "gold_errors": 0,
+        "errors": {
+          "sqlite": 5,
+          "wrong_answer": 13
+        }
+      },
+      "supported/sql/8": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 137,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 21,
+          "sqlite": 2
+        }
+      },
+      "supported/sqlp/1": {
+        "generated": 200,
+        "scoreable": 200,
+        "correct": 199,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sqlp/2": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 160,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sqlp/3": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 158,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sqlp/4": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 158,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sqlp/6": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 159,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sqlp/8": {
+        "generated": 160,
+        "scoreable": 160,
+        "correct": 156,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      }
+    },
+    "family": {
+      "supported/sql/competing_roles": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 92,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 7,
+          "row_limit": 1
+        }
+      },
+      "supported/sql/distinct_tuples": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 96,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "supported/sql/duplicate_bag": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 95,
+        "gold_errors": 0,
+        "errors": {
+          "sqlite": 1,
+          "wrong_answer": 4
+        }
+      },
+      "supported/sql/empty_answer_control": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 100,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sql/integer_filter": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 89,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 10,
+          "sqlite": 1
+        }
+      },
+      "supported/sql/multiple_filters": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 94,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 5,
+          "sqlite": 1
+        }
+      },
+      "supported/sql/path_projection": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 96,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3,
+          "sqlite": 1
+        }
+      },
+      "supported/sql/role_filters": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 98,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sql/shared_prefix": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 95,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 5
+        }
+      },
+      "supported/sql/three_branches": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 91,
+        "gold_errors": 0,
+        "errors": {
+          "sqlite": 4,
+          "wrong_answer": 5
+        }
+      },
+      "supported/sqlp/competing_roles": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 98,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sqlp/distinct_tuples": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 100,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sqlp/duplicate_bag": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 99,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sqlp/empty_answer_control": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 100,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sqlp/integer_filter": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 98,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "supported/sqlp/multiple_filters": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 99,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sqlp/path_projection": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 100,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sqlp/role_filters": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 99,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "supported/sqlp/shared_prefix": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 100,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "supported/sqlp/three_branches": {
+        "generated": 100,
+        "scoreable": 100,
+        "correct": 97,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3
+        }
+      }
+    },
+    "feature": {
+      "public/sql/aggregate": {
+        "generated": 551,
+        "scoreable": 551,
+        "correct": 421,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 126,
+          "text_decoding": 4
+        }
+      },
+      "public/sql/between": {
+        "generated": 8,
+        "scoreable": 8,
+        "correct": 7,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 1
+        }
+      },
+      "public/sql/column_comparison": {
+        "generated": 2,
+        "scoreable": 2,
+        "correct": 2,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "public/sql/derived_table": {
+        "generated": 2,
+        "scoreable": 2,
+        "correct": 2,
+        "gold_errors": 0,
+        "errors": {}
+      },
+      "public/sql/distinct": {
+        "generated": 50,
+        "scoreable": 50,
+        "correct": 33,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 17
+        }
+      },
+      "public/sql/except": {
+        "generated": 31,
+        "scoreable": 31,
+        "correct": 25,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 6
+        }
+      },
+      "public/sql/greater_equal": {
+        "generated": 30,
+        "scoreable": 30,
+        "correct": 24,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 6
+        }
+      },
+      "public/sql/greater_than": {
+        "generated": 101,
+        "scoreable": 101,
+        "correct": 81,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 20
+        }
+      },
+      "public/sql/group_by": {
+        "generated": 277,
+        "scoreable": 277,
+        "correct": 175,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 98,
+          "text_decoding": 4
+        }
+      },
+      "public/sql/having": {
+        "generated": 79,
+        "scoreable": 79,
+        "correct": 57,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 22
+        }
+      },
+      "public/sql/in": {
+        "generated": 50,
+        "scoreable": 50,
+        "correct": 46,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "public/sql/intersect": {
+        "generated": 40,
+        "scoreable": 40,
+        "correct": 38,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/sql/less_equal": {
+        "generated": 4,
+        "scoreable": 4,
+        "correct": 2,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/sql/less_than": {
+        "generated": 38,
+        "scoreable": 38,
+        "correct": 32,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 6
+        }
+      },
+      "public/sql/like": {
+        "generated": 14,
+        "scoreable": 14,
+        "correct": 12,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/sql/limit": {
+        "generated": 189,
+        "scoreable": 189,
+        "correct": 138,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 51
+        }
+      },
+      "public/sql/multi_table": {
+        "generated": 408,
+        "scoreable": 408,
+        "correct": 298,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 106,
+          "text_decoding": 4
+        }
+      },
+      "public/sql/negation": {
+        "generated": 46,
+        "scoreable": 46,
+        "correct": 42,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 4
+        }
+      },
+      "public/sql/not_equal": {
+        "generated": 22,
+        "scoreable": 22,
+        "correct": 17,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 5
+        }
+      },
+      "public/sql/or": {
+        "generated": 34,
+        "scoreable": 34,
+        "correct": 32,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 2
+        }
+      },
+      "public/sql/order_by": {
+        "generated": 237,
+        "scoreable": 235,
+        "correct": 178,
+        "gold_errors": 2,
+        "errors": {
+          "wrong_answer": 57
+        }
+      },
+      "public/sql/star_projection_or_operand": {
+        "generated": 376,
+        "scoreable": 376,
+        "correct": 287,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 89
+        }
+      },
+      "public/sql/subquery": {
+        "generated": 81,
+        "scoreable": 81,
+        "correct": 62,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 19
+        }
+      },
+      "public/sql/union": {
+        "generated": 11,
+        "scoreable": 11,
+        "correct": 8,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 3
+        }
+      }
+    },
+    "sqlp_profile": {
+      "public/sql/outside_current_fragment": {
+        "generated": 849,
+        "scoreable": 847,
+        "correct": 670,
+        "gold_errors": 2,
+        "errors": {
+          "wrong_answer": 173,
+          "text_decoding": 4
+        }
+      },
+      "public/sql/unverified_syntactic_candidate": {
+        "generated": 185,
+        "scoreable": 185,
+        "correct": 158,
+        "gold_errors": 0,
+        "errors": {
+          "wrong_answer": 27
+        }
+      }
+    }
+  },
+  "usage_known_calls": 768,
+  "token_usage": {
+    "input_tokens": 1946965,
+    "output_tokens": 442707,
+    "total_tokens": 2389672
+  },
+  "caveats": [
+    "Constructed questions share templates and authored interpretations",
+    "Public SQL-only challenge is outside the paired language comparison",
+    "Public benchmark may appear in model training data",
+    "Whole response token usage counted once including failures"
+  ]
+}

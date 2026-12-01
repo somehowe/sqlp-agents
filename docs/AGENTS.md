@@ -1,6 +1,6 @@
 # Agent context — SQLP for AI Agents
 
-Updated November 17, 2026. Read this for project context before working on the repository. It lives under `docs/`; agents working elsewhere may need to be explicitly directed to read it.
+The [repository entry point](../AGENTS.md) links here for project context. For the November 30 paper, demo, and data handoff, use [the teammate guide](../agents/README.md). The implementation and study status below are as of November 17, 2026.
 
 ## Current direction and context
 
@@ -355,7 +355,7 @@ The separate UR2PhD Part 1 assignment requests a section titled “Research cont
 - `resources/NEW.md`, `FINDINGS.md`, and `LEARNING.md` are historical. Their native-engine priorities, old role assignments, grammar promises, and earlier snapshots are superseded. Retain useful learning preferences and source detail, not stale instructions.
 - Local deeper material includes `resources/paper.tex`, `resources/PhD_Thesis_Oct_10_Enam (1).pdf`, and `resources/icde-audit/`. Verify exact thesis locations/pages before quoting; do not import page maps from a differently named copy without checking.
 - Course source is `resources/ASSIGMENTS.tex` plus `ASSIGMENTS.bib` (spelling intentional). It uses the IEEEtran class and BibTeX style; upload both to Overleaf. Local build: `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` from `resources/`.
-- The separate conference draft is local-only under `resources/icde2027/`; do not commit or publish it. Its four pages include the completed bounded exploratory study. The captioned video is also local. Do not publish draft content or private review correspondence through source documentation.
+- Edit the conference draft in [agents/paper/](../agents/paper/). Its four pages report the November 6 study. The [handoff](../agents/README.md) includes its source, captioned video, study records, and reproduction instructions. The local review correspondence remains private.
 - `resources/BACKUP_README.md` preserves the old README notes. Private mentor documents and generated companion code should not be published or adopted wholesale. The separate AI-built repository is a reference source, not evidence of ownership or a working feature in this repository.
 
 Consult sources in `resources/` when needed for a specific semantic question; do not make Ryan reread the entire thesis before the next small compiler increment.

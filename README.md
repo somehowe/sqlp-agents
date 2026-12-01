@@ -18,6 +18,10 @@ calls. The [exploratory results](docs/STUDY_RESULTS.md) include corrected NatSQL
 comparisons, shared-context batches, longer paths, and join-view controls.
 Human interpretation review is pending; the 30 reserved questions remain unrun.
 
+**For teammates and their agents:** [Start here](agents/README.md) for the
+[four-page paper](agents/paper/paper.pdf), [editable LaTeX](agents/paper/paper.tex),
+recorded demo, and study evidence.
+
 ## Quick start
 
 Requirements:
@@ -190,7 +194,7 @@ make -j2 all test
 make test-viewer
 ```
 
-The first command builds both executables and runs the C++ suites, 502 Python
+The first command builds both executables and runs the C++ suites, 503 Python
 tests, and 1,200 differential compiler cases. Optional integrations skip when
 their separate inputs are absent. The second runs 61 Node checks across the
 saved viewer and interactive lab, without packages. A Chromium walkthrough
@@ -213,9 +217,8 @@ mutation checks are described in [COMPILER_CHECKS.md](docs/COMPILER_CHECKS.md).
 - `tests/`: compiler, protocol, data, analysis, and viewer checks.
 - `docs/`: [project direction](docs/IDEA.md), [agent context](docs/AGENTS.md),
   [delivery schedule](docs/SCHEDULES/SCHEDULE.md), and component guides.
-
-Generated experiments, private reference material, and paper drafts remain in
-Git-ignored `build/` and `resources/` directories.
+- `agents/`: [paper and demo handoff](agents/README.md) and the
+  [index to downloadable experiment records](agents/evidence/README.md).
 
 ## Related work
 

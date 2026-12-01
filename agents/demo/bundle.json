@@ -1,0 +1,1867 @@
+{
+  "version": 1,
+  "title": "SQLP Path Studio · recorded experiments and local interventions",
+  "experiments": {
+    "groups": [
+      {
+        "id": "sol-b1",
+        "label": "Recorded Sol / batch 1 / three development repetitions",
+        "model": "gpt-6.1-sol",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 64539,
+          "output_tokens": 2787,
+          "total_tokens": 67326
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 66087,
+          "output_tokens": 1658,
+          "total_tokens": 67745
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "sol-b4",
+        "label": "Recorded Sol / batch 4 / three development repetitions",
+        "model": "gpt-6.1-sol",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 4,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 16992,
+          "output_tokens": 2932,
+          "total_tokens": 19924
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17379,
+          "output_tokens": 2112,
+          "total_tokens": 19491
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "sol-b12",
+        "label": "Recorded Sol / batch 12 / three development repetitions",
+        "model": "gpt-6.1-sol",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 12,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6426,
+          "output_tokens": 2741,
+          "total_tokens": 9167
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6555,
+          "output_tokens": 1630,
+          "total_tokens": 8185
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "luna-b1",
+        "label": "Recorded Luna / batch 1 / three development repetitions",
+        "model": "gpt-6-luna",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 64539,
+          "output_tokens": 4621,
+          "total_tokens": 69160
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 66087,
+          "output_tokens": 4293,
+          "total_tokens": 70380
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "luna-b4",
+        "label": "Recorded Luna / batch 4 / three development repetitions",
+        "model": "gpt-6-luna",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 4,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 16992,
+          "output_tokens": 4268,
+          "total_tokens": 21260
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17379,
+          "output_tokens": 3627,
+          "total_tokens": 21006
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "luna-b12",
+        "label": "Recorded Luna / batch 12 / three development repetitions",
+        "model": "gpt-6-luna",
+        "dataset": "Chinook development",
+        "protocol": "JSON batch generation",
+        "batch_size": 12,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6426,
+          "output_tokens": 3994,
+          "total_tokens": 10420
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6555,
+          "output_tokens": 3540,
+          "total_tokens": 10095
+        },
+        "guide_revision": "original JSON guides (v1)"
+      },
+      {
+        "id": "sol-native-v2",
+        "label": "Sol · matched language examples",
+        "model": "gpt-6.1-sol",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · matched language examples",
+        "guide_revision": "SQL/SQLP v2; NatSQL v2",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 62451,
+          "output_tokens": 2413,
+          "reasoning_tokens": 464,
+          "total_tokens": 64864
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 1538,
+          "reasoning_tokens": 447,
+          "total_tokens": 65069
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 68499,
+          "output_tokens": 2661,
+          "reasoning_tokens": 1454,
+          "total_tokens": 71160
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5"
+        }
+      },
+      {
+        "id": "sol-native-v3",
+        "label": "Sol · NatSQL IN-block guide sensitivity",
+        "model": "gpt-6.1-sol",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · NatSQL IN-block guide sensitivity",
+        "guide_revision": "SQL/SQLP v2; NatSQL v3",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 62451,
+          "output_tokens": 2413,
+          "reasoning_tokens": 464,
+          "total_tokens": 64864
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 1538,
+          "reasoning_tokens": 447,
+          "total_tokens": 65069
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 71091,
+          "output_tokens": 2043,
+          "reasoning_tokens": 1038,
+          "total_tokens": 73134
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "6abdc79b49bfc5ab9b94de23bd512376bc555cb6eb9d19c1b78e37a04f1c7b48"
+        }
+      },
+      {
+        "id": "luna-native-v2",
+        "label": "Luna · matched language examples",
+        "model": "gpt-6-luna",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · matched language examples",
+        "guide_revision": "SQL/SQLP v2; NatSQL v2",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 62451,
+          "output_tokens": 3805,
+          "reasoning_tokens": 1767,
+          "total_tokens": 66256
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 3078,
+          "reasoning_tokens": 1921,
+          "total_tokens": 66609
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 33,
+          "input_tokens": 68499,
+          "output_tokens": 9498,
+          "reasoning_tokens": 8134,
+          "total_tokens": 77997
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5"
+        }
+      },
+      {
+        "id": "luna-native-v3",
+        "label": "Luna · NatSQL IN-block guide sensitivity",
+        "model": "gpt-6-luna",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · NatSQL IN-block guide sensitivity",
+        "guide_revision": "SQL/SQLP v2; NatSQL v3",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 62451,
+          "output_tokens": 3805,
+          "reasoning_tokens": 1767,
+          "total_tokens": 66256
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 3078,
+          "reasoning_tokens": 1921,
+          "total_tokens": 66609
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 71091,
+          "output_tokens": 10014,
+          "reasoning_tokens": 8887,
+          "total_tokens": 81105
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "6abdc79b49bfc5ab9b94de23bd512376bc555cb6eb9d19c1b78e37a04f1c7b48"
+        }
+      },
+      {
+        "id": "astra-native-v2",
+        "label": "Astra · matched language examples",
+        "model": "gpt-6-astra",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · matched language examples",
+        "guide_revision": "SQL/SQLP v2; NatSQL v2",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 62451,
+          "output_tokens": 2187,
+          "reasoning_tokens": 213,
+          "total_tokens": 64638
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 1316,
+          "reasoning_tokens": 227,
+          "total_tokens": 64847
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 68499,
+          "output_tokens": 2251,
+          "reasoning_tokens": 1119,
+          "total_tokens": 70750
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5"
+        }
+      },
+      {
+        "id": "astra-native-v3",
+        "label": "Astra · NatSQL IN-block guide sensitivity",
+        "model": "gpt-6-astra",
+        "dataset": "Chinook development",
+        "protocol": "Native generation · NatSQL IN-block guide sensitivity",
+        "guide_revision": "SQL/SQLP v2; NatSQL v3",
+        "batch_size": 1,
+        "question_count": 12,
+        "repetitions": 3,
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 62451,
+          "output_tokens": 2187,
+          "reasoning_tokens": 213,
+          "total_tokens": 64638
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 63531,
+          "output_tokens": 1316,
+          "reasoning_tokens": 227,
+          "total_tokens": 64847
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 71091,
+          "output_tokens": 1961,
+          "reasoning_tokens": 937,
+          "total_tokens": 73052
+        },
+        "source_summary_sha256": {
+          "controls": "f44004f324b49fca1f7c600d4dd343defc4110b5610b81a86092261b26f2b0f5",
+          "natsql": "6abdc79b49bfc5ab9b94de23bd512376bc555cb6eb9d19c1b78e37a04f1c7b48"
+        }
+      }
+    ],
+    "note": "Recorded provider totals include all input, instructions, output and reasoning, including failures. Native cohorts use twelve questions repeated three times. V3 is a post-hoc NatSQL guide check that reuses V2 SQL/SQLP controls; these controls are not new calls. JSON batch curves use the original guides and are a separate experiment. Manual query edits and table samples make no AI calls and have no model-token measurement."
+  },
+  "scenarios": [
+    {
+      "id": "canadian_authorships",
+      "question": "List the author name for every recorded authorship at a Canadian university, retaining duplicate records.",
+      "column_count": 1,
+      "sql": "SELECT a.name FROM WROTE w JOIN AUTHOR a ON w.author_aid = a.aid JOIN UNIVERSITY u ON a.uni_id = u.uid WHERE u.country = 'CA';",
+      "sqlp": "SELECT w.author.name FROM WROTE w WHERE w.author.university.country = 'CA';",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Alice"
+            ],
+            [
+              "Caro"
+            ]
+          ],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Alice"
+            ],
+            [
+              "Caro"
+            ],
+            [
+              "Alice"
+            ]
+          ],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "id": "canadian_authors_distinct",
+      "question": "Which distinct author names occur on recorded authorships at Canadian universities?",
+      "column_count": 1,
+      "sql": "SELECT DISTINCT a.name FROM WROTE w JOIN AUTHOR a ON w.author_aid = a.aid JOIN UNIVERSITY u ON a.uni_id = u.uid WHERE u.country = 'CA';",
+      "sqlp": "SELECT DISTINCT w.author.name FROM WROTE w WHERE w.author.university.country = 'CA';",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Caro"
+            ]
+          ],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Caro"
+            ]
+          ],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "id": "canadian_authors_danish_publishers",
+      "question": "List the author name for every recorded authorship at a Canadian university whose paper is published by a Danish university, retaining duplicate records.",
+      "column_count": 1,
+      "sql": "SELECT a.name FROM WROTE w JOIN AUTHOR a ON w.author_aid = a.aid JOIN UNIVERSITY u ON a.uni_id = u.uid JOIN PAPER p ON w.paper_pid = p.pid JOIN UNIVERSITY pub ON p.publisher_uid = pub.uid WHERE u.country = 'CA' AND pub.country = 'DK';",
+      "sqlp": "SELECT w.author.name FROM WROTE w WHERE w.author.university.country = 'CA' AND w.paper.publisher.country = 'DK';",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Alice"
+            ]
+          ],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [
+            [
+              "Alice"
+            ],
+            [
+              "Alice"
+            ],
+            [
+              "Alice"
+            ]
+          ],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "id": "mentor_cycle",
+      "question": "List each author's name, mentor's name, and mentor's mentor's name when that last person's identifier is 1.",
+      "column_count": 3,
+      "sql": "SELECT a.name, m.name, mm.name FROM AUTHOR a JOIN AUTHOR m ON a.mentor_aid = m.aid JOIN AUTHOR mm ON m.mentor_aid = mm.aid WHERE mm.aid = 1;",
+      "sqlp": "SELECT a.name, a.mentor.name, a.mentor.mentor.name FROM AUTHOR a WHERE a.mentor.mentor.aid = 1;",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [
+            [
+              "Alice",
+              "Bob",
+              "Alice"
+            ],
+            [
+              "Caro",
+              "Bob",
+              "Alice"
+            ]
+          ],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [
+            [
+              "Alice",
+              "Bob",
+              "Alice"
+            ],
+            [
+              "Caro",
+              "Bob",
+              "Alice"
+            ]
+          ],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "id": "empty_us_authorships",
+      "question": "List author names on recorded authorships at universities with country code US.",
+      "column_count": 1,
+      "sql": "SELECT a.name FROM WROTE w JOIN AUTHOR a ON w.author_aid = a.aid JOIN UNIVERSITY u ON a.uni_id = u.uid WHERE u.country = 'US';",
+      "sqlp": "SELECT w.author.name FROM WROTE w WHERE w.author.university.country = 'US';",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "id": "paper_author_pair",
+      "question": "List the paper title and author name for recorded authorships with author identifier 2 and paper title Databases.",
+      "column_count": 2,
+      "sql": "SELECT p.title, a.name FROM WROTE w JOIN PAPER p ON w.paper_pid = p.pid JOIN AUTHOR a ON w.author_aid = a.aid WHERE a.aid = 2 AND p.title = 'Databases';",
+      "sqlp": "SELECT w.paper.title, w.author.name FROM WROTE w WHERE w.author.aid = 2 AND w.paper.title = 'Databases';",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "UNIVERSITY",
+            "columns": [
+              {
+                "name": "uid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "AUTHOR",
+            "columns": [
+              {
+                "name": "aid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "uni_id",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "mentor_aid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "PAPER",
+            "columns": [
+              {
+                "name": "pid",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "publisher_uid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "WROTE",
+            "columns": [
+              {
+                "name": "author_aid",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "paper_pid",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "WROTE",
+            "feature": "author",
+            "source_column": "author_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "WROTE",
+            "feature": "paper",
+            "source_column": "paper_pid",
+            "target_table": "PAPER",
+            "target_column": "pid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "university",
+            "source_column": "uni_id",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          },
+          {
+            "source_table": "AUTHOR",
+            "feature": "mentor",
+            "source_column": "mentor_aid",
+            "target_table": "AUTHOR",
+            "target_column": "aid"
+          },
+          {
+            "source_table": "PAPER",
+            "feature": "publisher",
+            "source_column": "publisher_uid",
+            "target_table": "UNIVERSITY",
+            "target_column": "uid"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/academic.sqlite",
+          "expected_rows": [
+            [
+              "Databases",
+              "Bob"
+            ]
+          ],
+          "label": "Original academic fixture"
+        },
+        "contrast1": {
+          "database": "snapshots/academic-contrast.sqlite",
+          "expected_rows": [
+            [
+              "Databases",
+              "Bob"
+            ]
+          ],
+          "label": "One additional valid authorship"
+        }
+      }
+    },
+    {
+      "question": "List assignment code, name of the assignment's requester's manager's mentor's manager's mentor's manager, and name of the assignment's approver's mentor's manager's mentor's manager's mentor for assignments where the former person lives in Canada and the latter lives in Denmark. Keep one row per qualifying assignment, even if projected values repeat.",
+      "column_count": 3,
+      "sql": "SELECT a.Code, j6.Name, j12.Name\nFROM Assignment AS a\nINNER JOIN Person AS j1 ON a.RequesterId = j1.PersonId\nINNER JOIN Person AS j2 ON j1.ManagerId = j2.PersonId\nINNER JOIN Person AS j3 ON j2.MentorId = j3.PersonId\nINNER JOIN Person AS j4 ON j3.ManagerId = j4.PersonId\nINNER JOIN Person AS j5 ON j4.MentorId = j5.PersonId\nINNER JOIN Person AS j6 ON j5.ManagerId = j6.PersonId\nINNER JOIN Person AS j7 ON a.ApproverId = j7.PersonId\nINNER JOIN Person AS j8 ON j7.MentorId = j8.PersonId\nINNER JOIN Person AS j9 ON j8.ManagerId = j9.PersonId\nINNER JOIN Person AS j10 ON j9.MentorId = j10.PersonId\nINNER JOIN Person AS j11 ON j10.ManagerId = j11.PersonId\nINNER JOIN Person AS j12 ON j11.MentorId = j12.PersonId\nWHERE j6.Country = 'Canada' AND j12.Country = 'Denmark';",
+      "sqlp": "SELECT a.Code, a.requester.manager.mentor.manager.mentor.manager.Name, a.approver.mentor.manager.mentor.manager.mentor.Name\nFROM Assignment AS a\nWHERE a.requester.manager.mentor.manager.mentor.manager.Country = 'Canada' AND a.approver.mentor.manager.mentor.manager.mentor.Country = 'Denmark';",
+      "id": "stress-d6",
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "Assignment",
+            "columns": [
+              {
+                "name": "AssignmentId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Code",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Country",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Label",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "RequesterId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "ApproverId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "ReviewerId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "OwnerId",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Person",
+            "columns": [
+              {
+                "name": "PersonId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Country",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Label",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "ManagerId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "MentorId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "ReviewerId",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "Assignment",
+            "feature": "requester",
+            "source_column": "RequesterId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Assignment",
+            "feature": "approver",
+            "source_column": "ApproverId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Assignment",
+            "feature": "reviewer",
+            "source_column": "ReviewerId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Assignment",
+            "feature": "owner",
+            "source_column": "OwnerId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Person",
+            "feature": "manager",
+            "source_column": "ManagerId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Person",
+            "feature": "mentor",
+            "source_column": "MentorId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          },
+          {
+            "source_table": "Person",
+            "feature": "reviewer",
+            "source_column": "ReviewerId",
+            "target_table": "Person",
+            "target_column": "PersonId"
+          }
+        ]
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/path-study.sqlite",
+          "expected_rows": [
+            [
+              "A016",
+              "Person 5",
+              "Person 4"
+            ],
+            [
+              "A022",
+              "Person 5",
+              "Person 1"
+            ],
+            [
+              "A029",
+              "Person 5",
+              "Person 1"
+            ]
+          ],
+          "label": "original"
+        },
+        "contrast1": {
+          "database": "snapshots/path-study-contrast.sqlite",
+          "expected_rows": [
+            [
+              "A028",
+              "Person 4",
+              "Person 1"
+            ]
+          ],
+          "label": "contrast1"
+        }
+      }
+    },
+    {
+      "id": "album-titles",
+      "question": "List album titles by the artist AC/DC, once per album.",
+      "column_count": 1,
+      "catalog": {
+        "version": 1,
+        "tables": [
+          {
+            "name": "Artist",
+            "columns": [
+              {
+                "name": "ArtistId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Album",
+            "columns": [
+              {
+                "name": "AlbumId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "ArtistId",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Employee",
+            "columns": [
+              {
+                "name": "EmployeeId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "FirstName",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "LastName",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Title",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "City",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Country",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Email",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Customer",
+            "columns": [
+              {
+                "name": "CustomerId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "FirstName",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "LastName",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "City",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Country",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Email",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "SupportRepId",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Genre",
+            "columns": [
+              {
+                "name": "GenreId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "MediaType",
+            "columns": [
+              {
+                "name": "MediaTypeId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Track",
+            "columns": [
+              {
+                "name": "TrackId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "AlbumId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "MediaTypeId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "GenreId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "Composer",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "Milliseconds",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "Invoice",
+            "columns": [
+              {
+                "name": "InvoiceId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "CustomerId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "InvoiceDate",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "BillingCity",
+                "type": "string",
+                "unique": false
+              },
+              {
+                "name": "BillingCountry",
+                "type": "string",
+                "unique": false
+              }
+            ]
+          },
+          {
+            "name": "InvoiceLine",
+            "columns": [
+              {
+                "name": "InvoiceLineId",
+                "type": "integer",
+                "unique": true
+              },
+              {
+                "name": "InvoiceId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "TrackId",
+                "type": "integer",
+                "unique": false
+              },
+              {
+                "name": "Quantity",
+                "type": "integer",
+                "unique": false
+              }
+            ]
+          }
+        ],
+        "references": [
+          {
+            "source_table": "Album",
+            "feature": "artist",
+            "source_column": "ArtistId",
+            "target_table": "Artist",
+            "target_column": "ArtistId"
+          },
+          {
+            "source_table": "Customer",
+            "feature": "supportRep",
+            "source_column": "SupportRepId",
+            "target_table": "Employee",
+            "target_column": "EmployeeId"
+          },
+          {
+            "source_table": "Track",
+            "feature": "album",
+            "source_column": "AlbumId",
+            "target_table": "Album",
+            "target_column": "AlbumId"
+          },
+          {
+            "source_table": "Track",
+            "feature": "genre",
+            "source_column": "GenreId",
+            "target_table": "Genre",
+            "target_column": "GenreId"
+          },
+          {
+            "source_table": "Track",
+            "feature": "mediaType",
+            "source_column": "MediaTypeId",
+            "target_table": "MediaType",
+            "target_column": "MediaTypeId"
+          },
+          {
+            "source_table": "Invoice",
+            "feature": "customer",
+            "source_column": "CustomerId",
+            "target_table": "Customer",
+            "target_column": "CustomerId"
+          },
+          {
+            "source_table": "InvoiceLine",
+            "feature": "invoice",
+            "source_column": "InvoiceId",
+            "target_table": "Invoice",
+            "target_column": "InvoiceId"
+          },
+          {
+            "source_table": "InvoiceLine",
+            "feature": "track",
+            "source_column": "TrackId",
+            "target_table": "Track",
+            "target_column": "TrackId"
+          }
+        ]
+      },
+      "sql": "SELECT DISTINCT r.Title\nFROM Album AS r\nINNER JOIN Artist AS a ON r.ArtistId = a.ArtistId\nWHERE a.Name = 'AC/DC';",
+      "sqlp": "SELECT DISTINCT r.Title\nFROM Album AS r\nWHERE r.artist.Name = 'AC/DC';",
+      "saved": {
+        "label": "Actual recorded Sol development response; re-executed locally. This is not a new AI call.",
+        "model": "gpt-6.1-sol",
+        "origin": "live",
+        "sql": {
+          "token_usage": {
+            "input_tokens": 1662,
+            "output_tokens": 153,
+            "total_tokens": 1815
+          }
+        },
+        "sqlp": {
+          "token_usage": {
+            "input_tokens": 1705,
+            "output_tokens": 179,
+            "total_tokens": 1884
+          }
+        }
+      },
+      "snapshots": {
+        "original": {
+          "database": "snapshots/chinook.sqlite",
+          "expected_rows": [
+            [
+              "For Those About To Rock We Salute You"
+            ],
+            [
+              "Let There Be Rock"
+            ]
+          ],
+          "label": "Original Chinook snapshot"
+        },
+        "contrast1": {
+          "database": "snapshots/chinook-contrast.sqlite",
+          "expected_rows": [
+            [
+              "For Those About To Rock We Salute You"
+            ],
+            [
+              "Let There Be Rock"
+            ],
+            [
+              "For Those About To Rock We Salute You"
+            ]
+          ],
+          "label": "Another album shares a title"
+        }
+      }
+    }
+  ]
+}

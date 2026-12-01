@@ -57,7 +57,7 @@ an agent. Table samples show data, not proof of which rows produced an answer.
 ## What comes next
 
 Review the question meanings, expected answers, claims, and actual walkthrough
-with Enamul. The paper and captioned video remain local working artifacts.
+with Enamul. The [teammate handoff](../agents/README.md) includes the paper, editable source and captioned video.
 Human interpretation review is still pending; the thirty reserved questions
 have received no model calls. A reserved follow-up needs review and a protocol
 freeze before its first calls.

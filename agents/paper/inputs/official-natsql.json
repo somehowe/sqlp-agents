@@ -1,0 +1,130 @@
+{
+  "kind": "independent_official_gold_NatSQL_reproduction_summary",
+  "official_gold_rows": 1034,
+  "database_count": 20,
+  "reconstruction_configurations": 6,
+  "total_reconstructions": 6204,
+  "new_model_calls": 0,
+  "cohorts": [
+    {
+      "folder": "reproduction-codev1.6.1-goldv1.6-natsql",
+      "converter": "1.6.1",
+      "gold": "1.6",
+      "variant": "natsql",
+      "cases": 1034,
+      "converted": 1034,
+      "official_execution_matches": 970,
+      "official_exact_matches": 963,
+      "row_bag_matches": 981,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 7.360853603109717
+    },
+    {
+      "folder": "reproduction-codev1.6.1-goldv1.6-natsqlg",
+      "converter": "1.6.1",
+      "gold": "1.6",
+      "variant": "natsqlg",
+      "cases": 1034,
+      "converted": 1034,
+      "official_execution_matches": 1003,
+      "official_exact_matches": 1006,
+      "row_bag_matches": 1001,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 7.527817866997793
+    },
+    {
+      "folder": "reproduction-v1.6-natsql",
+      "converter": "1.6",
+      "gold": "1.6",
+      "variant": "natsql",
+      "cases": 1034,
+      "converted": 1034,
+      "official_execution_matches": 953,
+      "official_exact_matches": 950,
+      "row_bag_matches": 960,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 7.615124383941293
+    },
+    {
+      "folder": "reproduction-v1.6-natsqlg",
+      "converter": "1.6",
+      "gold": "1.6",
+      "variant": "natsqlg",
+      "cases": 1034,
+      "converted": 1034,
+      "official_execution_matches": 987,
+      "official_exact_matches": 1004,
+      "row_bag_matches": 985,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 7.57862685713917
+    },
+    {
+      "folder": "reproduction-v1.6.1-natsql",
+      "converter": "1.6.1",
+      "gold": "1.6.1",
+      "variant": "natsql",
+      "cases": 1034,
+      "converted": 1028,
+      "official_execution_matches": 961,
+      "official_exact_matches": 945,
+      "row_bag_matches": 970,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 7.482139935949817
+    },
+    {
+      "folder": "reproduction-v1.6.1-natsqlg",
+      "converter": "1.6.1",
+      "gold": "1.6.1",
+      "variant": "natsqlg",
+      "cases": 1034,
+      "converted": 1028,
+      "official_execution_matches": 990,
+      "official_exact_matches": 984,
+      "row_bag_matches": 987,
+      "reference_errors": 2,
+      "execution_errors": 2,
+      "official_parser_errors": 0,
+      "model_calls": 0,
+      "seconds": 6.888651320943609
+    }
+  ],
+  "scope": "Untouched gold reconstruction/evaluation only; author-published preprocessedmetadata, real officialSpiderrows; notoriginalmodeltraining/inference or exactpublishedscore replication",
+  "original_vs_corrected_generated_version_rescore": {
+    "gpt-6-astra": {
+      "outputs": 36,
+      "v1.6_correct": 36,
+      "v1.6.1_correct": 36,
+      "changed_correctness": 0,
+      "changed_emitted_sql": 0
+    },
+    "gpt-6-luna": {
+      "outputs": 36,
+      "v1.6_correct": 33,
+      "v1.6.1_correct": 33,
+      "changed_correctness": 0,
+      "changed_emitted_sql": 3
+    },
+    "gpt-6.1-sol": {
+      "outputs": 36,
+      "v1.6_correct": 36,
+      "v1.6.1_correct": 36,
+      "changed_correctness": 0,
+      "changed_emitted_sql": 0
+    }
+  }
+}

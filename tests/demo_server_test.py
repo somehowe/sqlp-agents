@@ -264,6 +264,28 @@ class DemoServerTests(unittest.TestCase):
                                               {"Content-Type": "application/json"})[0], 400)
 
 
+class PaperWalkthroughTests(unittest.TestCase):
+    def test_recorded_walkthrough_from_checkout(self):
+        bundle_dir = ROOT / "agents/demo"
+        bundle = json.loads((bundle_dir / "bundle.json").read_text())
+        for scenario in bundle["scenarios"]:
+            for snapshot in scenario["snapshots"].values():
+                self.assertFalse(Path(snapshot["database"]).is_absolute())
+        lab = DemoLab(bundle, bundle_dir=bundle_dir)
+        self.addCleanup(lab.close)
+        self.assertEqual(len(lab.describe()["experiments"]["groups"]), 12)
+        for scenario in bundle["scenarios"]:
+            for snapshot in scenario["snapshots"]:
+                for language in ("sql", "sqlp"):
+                    with self.subTest(scenario=scenario["id"], snapshot=snapshot, language=language):
+                        result = lab.run({"scenario": scenario["id"], "snapshot": snapshot,
+                                          "language": language, "query": scenario[language]})
+                        self.assertEqual(result["ai_calls"], 0)
+                        self.assertEqual(result["run"]["status"], "ok")
+                        duplicate_title = (scenario["id"], snapshot) == ("album-titles", "contrast1")
+                        self.assertEqual(result["run"]["correct"], not duplicate_title)
+
+
 class OptionalBrowserLogicTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node.js is optional for browser checks")
     def test_lab_interaction_regressions_run_with_the_offline_ci_suite(self):

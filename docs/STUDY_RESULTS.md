@@ -9,6 +9,9 @@ Questions, shared templates, repeated outputs, and snapshots are counted
 separately. Human interpretation review remains pending; the thirty reserved
 Chinook questions remain unrun.
 
+The [evidence index](../agents/evidence/README.md) links the machine-readable
+summaries, scored reports, frozen inputs and official converter reproduction.
+
 ## Three-model follow-up and matched NatSQL evaluation (November 17)
 
 The complete **1,000-question paired stress workload** has now run on all three
@@ -386,5 +389,6 @@ execution checks do not replace independent human semantic review.
 
 Try [Path Studio](DEMO_LAB.md) to inspect the compiler's actual joins, real table
 samples, duplicate-sensitive answers, and separately recorded costs. The default
-starter bundle is prepared, with no model calls or invented usage. Paper, video,
-raw reports, and credentials remain outside public Git.
+starter bundle is prepared, with no model calls or invented usage. The
+[teammate handoff](../agents/README.md) also provides the paper, video and the
+recorded demo bundle used in the walkthrough.

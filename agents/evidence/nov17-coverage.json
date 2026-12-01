@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "kind": "final_quality_readiness_snapshot",
+  "created_at_utc": "2026-11-17T06:22:54.607206+00:00",
+  "technical_checks_passed": true,
+  "primary_three_model_comparison_complete": true,
+  "secondary_three_model_public_challenge_complete": false,
+  "overall_every_planned_response_complete": false,
+  "scope_statement": "The 1000-question SQL/SQLP paired comparison and the separately declared 188-question NatSQL control are complete for Luna, Sol and Astra. Astra public SQL remains partial; this snapshot does not certify nonexistent outputs or independent human semantic gold.",
+  "main_models": {
+    "gpt-6-luna": {
+      "paired_core_complete": true,
+      "supported_question_count": 1000,
+      "supported_sql": {
+        "matches": 946,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 725621,
+          "output_tokens": 221121,
+          "total_tokens": 946742
+        }
+      },
+      "supported_sqlp": {
+        "matches": 990,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 733181,
+          "output_tokens": 112303,
+          "total_tokens": 845484
+        }
+      },
+      "sqlp_token_change_percent": -10.69541649150455,
+      "public_sql": {
+        "retained_outputs": 1034,
+        "planned_outputs": 1034,
+        "scoreable": 1032,
+        "matches": 828,
+        "unscorable_gold": 2,
+        "pending": 0
+      },
+      "full_2034_question_study_complete": true,
+      "retained_responses": 768,
+      "retained_query_outputs": 3034,
+      "evidence": [
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/study/summary.json",
+          "sha256": "02f80b0e0cbdcd0ed6b688847ba1fc82e4dc284d321983b757bb350f86cd73c8"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/study/validation.json",
+          "sha256": "bb261bde4af50ee9faf4c7802fba1d7fd00c73cdbf05064c7684462e665075d2"
+        }
+      ]
+    },
+    "gpt-6.1-sol": {
+      "paired_core_complete": true,
+      "supported_question_count": 1000,
+      "supported_sql": {
+        "matches": 999,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 725621,
+          "output_tokens": 158933,
+          "total_tokens": 884554
+        }
+      },
+      "supported_sqlp": {
+        "matches": 1000,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 733181,
+          "output_tokens": 88455,
+          "total_tokens": 821636
+        }
+      },
+      "sqlp_token_change_percent": -7.112963143007667,
+      "public_sql": {
+        "retained_outputs": 1034,
+        "planned_outputs": 1034,
+        "scoreable": 1032,
+        "matches": 862,
+        "unscorable_gold": 2,
+        "pending": 0
+      },
+      "full_2034_question_study_complete": true,
+      "retained_responses": 768,
+      "retained_query_outputs": 3034,
+      "evidence": [
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/sol/summary.json",
+          "sha256": "ea20083ec12d812b8ba6b116a5fdf151c2f8628b31bb656ab07bbd12f0258887"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/sol/validation.json",
+          "sha256": "bf9350baf56cd8708550d4683c60b99bcda2dbb72fc4f1a0453812b631440cc4"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/sol/validation-recovery-extension.json",
+          "sha256": "d0bf5d9231f024c6452b2f50b5c2e5e519b66eba98b4a994a23b3378d789aa18"
+        }
+      ]
+    },
+    "gpt-6-astra": {
+      "paired_core_complete": true,
+      "supported_question_count": 1000,
+      "supported_sql": {
+        "matches": 1000,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 725621,
+          "output_tokens": 160718,
+          "total_tokens": 886339
+        }
+      },
+      "supported_sqlp": {
+        "matches": 1000,
+        "attempts": 1000,
+        "complete_token_usage": {
+          "input_tokens": 733181,
+          "output_tokens": 79881,
+          "total_tokens": 813062
+        }
+      },
+      "sqlp_token_change_percent": -8.267378508674451,
+      "public_sql": {
+        "retained_outputs": 429,
+        "planned_outputs": 1034,
+        "scoreable": 429,
+        "matches": 365,
+        "unscorable_gold": 0,
+        "pending": 605
+      },
+      "full_2034_question_study_complete": false,
+      "retained_responses": 614,
+      "retained_query_outputs": 2429,
+      "evidence": [
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/astra/summary.json",
+          "sha256": "254da6b81546de0172951e8bf3272c8cdfeeab33ce544acb6edc56658cbd9fdd"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/astra/validation.json",
+          "sha256": "ec1de48729179057fdbdadcedaf7c5371b85c6052c7000ba0de6ab6ade0c93ee"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/astra/validation-integrity-614.json",
+          "sha256": "4fee5d814ba42870faa32497abef52bb13e35f6826fa908155d873dc1e5b8f06"
+        },
+        {
+          "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/astra/validation-incremental-614.json",
+          "sha256": "1b56037a225f2defa1d1ef9fe8d452b56c955fbcccb8abe2fd4e673deb341da7"
+        }
+      ]
+    }
+  },
+  "natsql_control": {
+    "completed": true,
+    "models": {
+      "gpt-6-luna": {
+        "attempts": 188,
+        "matches": 171,
+        "conversion_or_query_failures_retained": {
+          "wrong_answer": 15,
+          "conversion_rejected": 2
+        },
+        "common_reference_passed_matches": 171,
+        "common_reference_passed_attempts": 184,
+        "contrast_matches": 171,
+        "primary_match_contrast_mismatch": 0,
+        "api_token_usage_complete": false,
+        "unknown_transport_attempts": 1
+      },
+      "gpt-6.1-sol": {
+        "attempts": 188,
+        "matches": 184,
+        "conversion_or_query_failures_retained": {
+          "conversion_rejected": 4
+        },
+        "common_reference_passed_matches": 184,
+        "common_reference_passed_attempts": 184,
+        "contrast_matches": 184,
+        "primary_match_contrast_mismatch": 0,
+        "api_token_usage_complete": false,
+        "unknown_transport_attempts": 1
+      },
+      "gpt-6-astra": {
+        "attempts": 188,
+        "matches": 183,
+        "conversion_or_query_failures_retained": {
+          "conversion_rejected": 4,
+          "wrong_answer": 1
+        },
+        "common_reference_passed_matches": 183,
+        "common_reference_passed_attempts": 184,
+        "contrast_matches": 183,
+        "primary_match_contrast_mismatch": 0,
+        "api_token_usage_complete": true,
+        "unknown_transport_attempts": 0
+      }
+    },
+    "distinct_question_count": 188,
+    "questions_added_to_overall_distinct_count": 0,
+    "new_model_responses": 141,
+    "new_generated_queries": 564,
+    "converted_queries_reexecuted_on_primary_and_contrast": 554,
+    "sql_and_sqlp_control_outputs_reused_from_main": 1128,
+    "adapter_profile": {
+      "network_profile": "enlarged-indexed",
+      "literal_profile": "preserved",
+      "use_from_info": false,
+      "upstream_commit": "dcd716fc9b920419cf838e490aad4a6f3b4fd231"
+    },
+    "original_default_profile_unchanged": true,
+    "profile_interpretation": "New indexed-enlargement and lossless-literal adapter profile, not an unchanged official preprocessing/trained-model reproduction. Four failed prepared encodings remain disclosed rather than proving question unrepresentability.",
+    "evidence": {
+      "path": "resources/experiments/scale-study-2026-11-16/multi-model/natsql-controls/summary.json",
+      "sha256": "2e025ae902b9d8c72093e394f707500d46988004d5488555d2924c19b96abd66"
+    }
+  },
+  "retained_evidence_totals": {
+    "distinct_english_questions": 2034,
+    "main_responses": 2150,
+    "main_generated_queries": 8497,
+    "additional_natsql_responses": 141,
+    "additional_natsql_queries": 564,
+    "retained_responses_total": 2291,
+    "retained_queries_total": 9061,
+    "unobserved_transport_attempts": 5,
+    "whole_api_token_usage": null,
+    "known_retained_response_token_sum": {
+      "input_tokens": 5953484,
+      "output_tokens": 1085505,
+      "total_tokens": 7038989
+    },
+    "unknown_transport_usage_not_assumed_zero": true,
+    "evidence": [
+      {
+        "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/accounting-summary.json",
+        "sha256": "1043b99ea249075feb0110d7afb1c09b03aeef591db775cf0ff48a190f96b1eb"
+      },
+      {
+        "path": "resources/experiments/scale-study-2026-11-16/multi-model/natsql-controls/summary.json",
+        "sha256": "2e025ae902b9d8c72093e394f707500d46988004d5488555d2924c19b96abd66"
+      }
+    ]
+  },
+  "astra_secondary_pending": {
+    "pending_questions": 605,
+    "pending_requests": 154,
+    "retained_public_questions": 429,
+    "retained_reference_matches": 365,
+    "pending_questions_scored_as_failures": false,
+    "next_deferred_request_id": "request-00614",
+    "next_deferred_request_sha256": "34129f941c2a037f2a018b21e91adb94c25dd6765cf44947fcdeb605dbcc36c5",
+    "next_request_paid_ledger_bindings": 0,
+    "defer_reason": "Original cumulative $100 spending guard cannot reserve the next request; awaiting explicit budget-scope clarification. No additional paid send is recorded for the deferred request."
+  },
+  "checks": {
+    "python_tests": 502,
+    "optional_skips": 0,
+    "cpp_suites": "passed",
+    "differential_compiler_cases": 1200,
+    "node_checks": 61,
+    "sanitizer_mutations": 100000,
+    "sanitizer_seed": 20261101,
+    "address_and_undefined_behavior_checks": "passed",
+    "leak_detection": "Disabled because LeakSanitizer cannot run under ptrace; no claim of leak freedom.",
+    "expanded_main_primary_and_contrast_reference_checks": "passed",
+    "astra_incremental_audit": {
+      "path": "resources/experiments/scale-study-2026-11-16/multi-model/model-studies/astra/validation-incremental-614.json",
+      "sha256": "1b56037a225f2defa1d1ef9fe8d452b56c955fbcccb8abe2fd4e673deb341da7"
+    },
+    "full_integrated_check_log": {
+      "path": "resources/experiments/scale-study-2026-11-16/multi-model/audit-logs/full-reviewed-502-checks.log",
+      "sha256": "5e3f677d50514f78ec1a261dc86dbfffaee06452c8ff93345926159fec2a4c5a"
+    }
+  },
+  "budget_snapshot": {
+    "authorized_cumulative_usd": 100.0,
+    "conservative_used_or_reserved_usd": 91.925778,
+    "remaining_reservation_headroom_usd": 8.074222,
+    "unknown_transport_reservations_held_usd": 18.783549,
+    "unknown_transport_count": 5,
+    "ledger_evidence": {
+      "path": "resources/experiments/demo-study-2026-11-06/spending/budget.json",
+      "sha256": "f17c6706c3a8450bb0e8177d1860ae97147f416760128ce293be4fee196faaa9"
+    },
+    "scope": "Local conservative research guard, not a live provider account balance or invoice."
+  },
+  "scientific_limits": [
+    "Independent human interpretation review remains pending.",
+    "The synthetic cases share one generator and authored plans:955 literal-normalized templates and602 abstract shapes, including100 explicit empty controls.",
+    "Public development data may occur in model training and contains reference ambiguities; results are declared execution-reference matches rather than official leaderboard/test-suite accuracy.",
+    "SQLP outside-fragment public questions are coverage exclusions, not incorrect SQLP predictions.",
+    "Do not compare the partial Astra public subset with complete Luna/Sol public percentages as equivalent coverage.",
+    "Do not compare NatSQL188-case totals to SQL/SQLP1000-case totals; use the matched188 controls and disclose backend/preflight limitations.",
+    "The three models share one provider; depth, English length and graph structure covary. No universal or cross-provider language advantage is established.",
+    "All original transport failures and their full reservations remain recorded; retained response subtotals are not complete API usage."
+  ],
+  "model_calls_from_this_audit": 0
+}

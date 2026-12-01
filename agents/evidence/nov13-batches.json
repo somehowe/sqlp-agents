@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "scope": "fresh_three_language_revised_guide_json_batch_followup",
+  "complete": true,
+  "reports_complete": 27,
+  "unique_questions": 12,
+  "planned_calls": 432,
+  "actual_calls": 432,
+  "scored_query_outputs": 972,
+  "cohorts": [
+    {
+      "model": "gpt-6.1-sol",
+      "batch_size": 1,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 66987,
+          "output_tokens": 2764,
+          "total_tokens": 69751,
+          "generation_calls": 36
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 68067,
+          "output_tokens": 1895,
+          "total_tokens": 69962,
+          "generation_calls": 36
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 75627,
+          "output_tokens": 2868,
+          "total_tokens": 78495,
+          "generation_calls": 36
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": 0.3025046235896278,
+        "natsql": 12.536020988946394
+      },
+      "sqlp_fewer_than_natsql_pct": 10.870756099114598
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "batch_size": 4,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17604,
+          "output_tokens": 2976,
+          "total_tokens": 20580,
+          "generation_calls": 9
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17874,
+          "output_tokens": 2275,
+          "total_tokens": 20149,
+          "generation_calls": 9
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 19764,
+          "output_tokens": 2967,
+          "total_tokens": 22731,
+          "generation_calls": 9
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -2.094266277939749,
+        "natsql": 10.451895043731785
+      },
+      "sqlp_fewer_than_natsql_pct": 11.358937134309976
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "batch_size": 12,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6630,
+          "output_tokens": 2776,
+          "total_tokens": 9406,
+          "generation_calls": 3
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6720,
+          "output_tokens": 1803,
+          "total_tokens": 8523,
+          "generation_calls": 3
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 7350,
+          "output_tokens": 2315,
+          "total_tokens": 9665,
+          "generation_calls": 3
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -9.38762492026366,
+        "natsql": 2.753561556453321
+      },
+      "sqlp_fewer_than_natsql_pct": 11.815830315571652
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch_size": 1,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 66987,
+          "output_tokens": 5053,
+          "total_tokens": 72040,
+          "generation_calls": 36
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 68067,
+          "output_tokens": 4619,
+          "total_tokens": 72686,
+          "generation_calls": 36
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 34,
+          "input_tokens": 75627,
+          "output_tokens": 10231,
+          "total_tokens": 85858,
+          "generation_calls": 36
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": 0.8967240421987821,
+        "natsql": 19.181010549694612
+      },
+      "sqlp_fewer_than_natsql_pct": 15.341610566283858
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch_size": 4,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 17604,
+          "output_tokens": 4646,
+          "total_tokens": 22250,
+          "generation_calls": 9
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17874,
+          "output_tokens": 3245,
+          "total_tokens": 21119,
+          "generation_calls": 9
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 19764,
+          "output_tokens": 12092,
+          "total_tokens": 31856,
+          "generation_calls": 9
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -5.083146067415734,
+        "natsql": 43.17303370786516
+      },
+      "sqlp_fewer_than_natsql_pct": 33.704796584630834
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch_size": 12,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 35,
+          "input_tokens": 6630,
+          "output_tokens": 4424,
+          "total_tokens": 11054,
+          "generation_calls": 3
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6720,
+          "output_tokens": 3302,
+          "total_tokens": 10022,
+          "generation_calls": 3
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 32,
+          "input_tokens": 7350,
+          "output_tokens": 10907,
+          "total_tokens": 18257,
+          "generation_calls": 3
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -9.335986973041432,
+        "natsql": 65.16193233218743
+      },
+      "sqlp_fewer_than_natsql_pct": 45.10598674481021
+    },
+    {
+      "model": "gpt-6-astra",
+      "batch_size": 1,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 66987,
+          "output_tokens": 2477,
+          "total_tokens": 69464,
+          "generation_calls": 36
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 68067,
+          "output_tokens": 1789,
+          "total_tokens": 69856,
+          "generation_calls": 36
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 75627,
+          "output_tokens": 2635,
+          "total_tokens": 78262,
+          "generation_calls": 36
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": 0.5643210871818516,
+        "natsql": 12.665553380168149
+      },
+      "sqlp_fewer_than_natsql_pct": 10.740844854463216
+    },
+    {
+      "model": "gpt-6-astra",
+      "batch_size": 4,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17604,
+          "output_tokens": 2979,
+          "total_tokens": 20583,
+          "generation_calls": 9
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 17874,
+          "output_tokens": 2017,
+          "total_tokens": 19891,
+          "generation_calls": 9
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 19764,
+          "output_tokens": 2790,
+          "total_tokens": 22554,
+          "generation_calls": 9
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -3.3619977651459965,
+        "natsql": 9.575863576738076
+      },
+      "sqlp_fewer_than_natsql_pct": 11.807218231799233
+    },
+    {
+      "model": "gpt-6-astra",
+      "batch_size": 12,
+      "repetitions_complete": 3,
+      "languages": {
+        "sql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6630,
+          "output_tokens": 2891,
+          "total_tokens": 9521,
+          "generation_calls": 3
+        },
+        "sqlp": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 6720,
+          "output_tokens": 1814,
+          "total_tokens": 8534,
+          "generation_calls": 3
+        },
+        "natsql": {
+          "attempts": 36,
+          "correct": 36,
+          "input_tokens": 7350,
+          "output_tokens": 2611,
+          "total_tokens": 9961,
+          "generation_calls": 3
+        }
+      },
+      "change_vs_sql_pct": {
+        "sqlp": -10.366558134649717,
+        "natsql": 4.621363302174131
+      },
+      "sqlp_fewer_than_natsql_pct": 14.32587089649634
+    }
+  ],
+  "failures": [
+    {
+      "report": "luna-json-b1-r0",
+      "case_id": "ch-dev-06",
+      "language": "natsql",
+      "status": "error",
+      "error": {
+        "stage": "convert",
+        "code": "conversion_rejected"
+      },
+      "query": "SELECT DISTINCT Customer.Email FROM Customer WHERE Customer.CustomerId = Invoice.CustomerId AND Invoice.InvoiceId = InvoiceLine.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+      "sql": null
+    },
+    {
+      "report": "luna-json-b1-r2",
+      "case_id": "ch-dev-06",
+      "language": "natsql",
+      "status": "error",
+      "error": {
+        "stage": "convert",
+        "code": "conversion_rejected"
+      },
+      "query": "SELECT DISTINCT Customer.Email FROM Customer WHERE Customer.CustomerId = Invoice.CustomerId AND Invoice.InvoiceId = InvoiceLine.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+      "sql": null
+    },
+    {
+      "report": "luna-json-b4-r2",
+      "case_id": "ch-dev-07",
+      "language": "sql",
+      "status": "error",
+      "error": {
+        "stage": "execute",
+        "code": "row_limit",
+        "message": "Answer exceeded max_rows; no truncated answer was scored"
+      },
+      "query": "SELECT t.Name\nFROM InvoiceLine AS il\nINNER JOIN Track AS t ON il.TrackId = t.TrackId\nINNER JOIN Invoice AS i ON il.InvoiceId = i.InvoiceId;",
+      "sql": "SELECT t.Name\nFROM InvoiceLine AS il\nINNER JOIN Track AS t ON il.TrackId = t.TrackId\nINNER JOIN Invoice AS i ON il.InvoiceId = i.InvoiceId;"
+    },
+    {
+      "report": "luna-json-b4-r2",
+      "case_id": "ch-dev-06",
+      "language": "natsql",
+      "status": "error",
+      "error": {
+        "stage": "convert",
+        "code": "conversion_rejected"
+      },
+      "query": "SELECT DISTINCT Customer.Email FROM Customer WHERE Invoice.CustomerId = Customer.CustomerId AND InvoiceLine.InvoiceId = Invoice.InvoiceId AND InvoiceLine.TrackId = Track.TrackId AND Track.AlbumId = Album.AlbumId AND Album.ArtistId = Artist.ArtistId AND Artist.Name = 'Queen';",
+      "sql": null
+    },
+    {
+      "report": "luna-json-b12-r1",
+      "case_id": "ch-dev-08",
+      "language": "natsql",
+      "status": "ok",
+      "error": null,
+      "query": "SELECT DISTINCT Album.Title, Artist.Name FROM Album WHERE Artist.Name = 'Classical';",
+      "sql": "select distinct album.title , artist.name from Artist join Album on Artist.ArtistId = Album.ArtistId where  artist.name = \"Classical\"  "
+    },
+    {
+      "report": "luna-json-b12-r1",
+      "case_id": "ch-dev-06",
+      "language": "natsql",
+      "status": "ok",
+      "error": null,
+      "query": "SELECT DISTINCT Customer.Email FROM Customer WHERE Artist.Name = 'Queen';",
+      "sql": "select distinct customer.email from Artist join Customer on Artist.ArtistId = Customer.CustomerId where  artist.name = \"Queen\"  "
+    },
+    {
+      "report": "luna-json-b12-r1",
+      "case_id": "ch-dev-07",
+      "language": "natsql",
+      "status": "ok",
+      "error": null,
+      "query": "SELECT Track.Name FROM InvoiceLine WHERE Genre.Name = 'Jazz';",
+      "sql": "select track.name from Genre join Track on Genre.GenreId = Track.GenreId where  genre.name = \"Jazz\"  "
+    },
+    {
+      "report": "luna-json-b12-r2",
+      "case_id": "ch-dev-10",
+      "language": "sql",
+      "status": "error",
+      "error": {
+        "stage": "execute",
+        "code": "sqlite",
+        "message": "no such column: i.InvoiceId"
+      },
+      "query": "SELECT i.InvoiceId, t.Name, il.Quantity FROM InvoiceLine AS il INNER JOIN Track AS t ON il.TrackId = t.TrackId WHERE t.AlbumId = 1;",
+      "sql": "SELECT i.InvoiceId, t.Name, il.Quantity FROM InvoiceLine AS il INNER JOIN Track AS t ON il.TrackId = t.TrackId WHERE t.AlbumId = 1;"
+    },
+    {
+      "report": "luna-json-b12-r2",
+      "case_id": "ch-dev-06",
+      "language": "natsql",
+      "status": "error",
+      "error": {
+        "stage": "execute",
+        "code": "timeout",
+        "message": "interrupted"
+      },
+      "query": "SELECT DISTINCT Customer.Email FROM Customer WHERE Customer.CustomerId IN Invoice.CustomerId AND Invoice.InvoiceId IN InvoiceLine.InvoiceId AND Track.TrackId IN InvoiceLine.TrackId AND Album.AlbumId IN Track.AlbumId AND Artist.ArtistId IN Album.ArtistId AND Artist.Name = 'Queen';",
+      "sql": "select distinct customer.email from customer join track join invoice join album join artist where  customer.customerid in (select invoice.customerid from Invoice  ) and invoice.invoiceid in (select invoiceline.invoiceid from InvoiceLine  ) and track.trackid in (select invoiceline.trackid from InvoiceLine  ) and album.albumid in (select track.albumid from Track  ) and artist.artistid in (select album.artistid from Album join Artist on Album.ArtistId = Artist.ArtistId where  artist.name = \"Queen\"  )   "
+    }
+  ],
+  "report_sha256": {
+    "runs/sol-json-b1-r0/report.json": "28ec209f9e20a51ee8ce96ae2b707aa1fbc555cd6199f0074c731eafbd417cc0",
+    "runs/sol-json-b1-r1/report.json": "677937e0a3e2b6f75507c32f10e29984dce615d3fd3fc962ff69d0f6512db395",
+    "runs/sol-json-b1-r2/report.json": "b5b270d589886278ff7dfe298da802379c631d100bd315e8a387323e9c9bfdad",
+    "runs/sol-json-b4-r0/report.json": "a50163677776a58ffe982954807f2ec27d5eb4933cbbd983ffede7d999748854",
+    "runs/sol-json-b4-r1/report.json": "d0d7010ad31a24bd2602d1241f581ee45a4d85283390679d0d351ef7e5a69058",
+    "runs/sol-json-b4-r2/report.json": "4a0d0f117585a9bb9b0521f0f1a7bbeb0e0223221168fb8a0f010a883215ab3a",
+    "runs/sol-json-b12-r0/report.json": "caec3162fc392977e2e3c7581158ef9485642085a0989ee7208da7a475d40efa",
+    "runs/sol-json-b12-r1/report.json": "f6e202c7addb58eeba14e35f8008ab071fdd3481d3c7927c1b2c491eabf5dc32",
+    "runs/sol-json-b12-r2/report.json": "ee9e09cc1514cc39614afa9c601d4f1fd51bc3284da660ffcf7f5321a85fa8a3",
+    "runs/luna-json-b1-r0/report.json": "c89f5ce5c9b894d1f225e85fb52a6167dabaafd34dff2ed783391b670eb13529",
+    "runs/luna-json-b1-r1/report.json": "204d217023ab36bb29bbd1a538c7348ca61ba1c685dbe8956ce9581e3a915f4d",
+    "runs/luna-json-b1-r2/report.json": "a27f3fd9536d84148ee0bfacb52fec680591feaca0d30664ec4ed36b4c8c5787",
+    "runs/luna-json-b4-r0/report.json": "0c23827f17028990bddc91aba861f0f5047f56eb0b6b97ceada308fd5391f135",
+    "runs/luna-json-b4-r1/report.json": "b60c38ddb74ec5fac371b0a92c4fa0ed2973d302f1d13bf97c4d79a5f1dd6023",
+    "runs/luna-json-b4-r2/report.json": "60c5fbc190a4cc7aacb1ede2e8d8a5f14082f63fdfb7f85c7e5e9819022d8e47",
+    "runs/luna-json-b12-r0/report.json": "709bcb70d07b56d709ab63b304a3cbbe49f58a4979a5b7a18ed3acef06176318",
+    "runs/luna-json-b12-r1/report.json": "2742dd6f94237a81fe17c5f6da61e2251bf3bbe9d4a045b3ccc7d3cb8ee6ac4f",
+    "runs/luna-json-b12-r2/report.json": "90b53acd523f0f412ab0b6afe1d2ea8c3ea3d1afa332dab5fa9a6d589b29c35c",
+    "runs/astra-json-b1-r0/report.json": "63f006d5bee8e3c7a10958c5d95b72938ace65198b007587905cc4022b8bdd02",
+    "runs/astra-json-b1-r1/report.json": "4de134d3ec1cd27e9db202568ca976bbf8f340aa7b0afce92e4a44e4ef4ff44b",
+    "runs/astra-json-b1-r2/report.json": "3533fe3f17f3576d2bd432dea3a364b8d9fd03e0686a55fdd0e2d6567abdc229",
+    "runs/astra-json-b4-r0/report.json": "435b0a5949672de4c8d5d5fce98b5cf0a0ba9dc0faf0e221e7b10bddc493c66d",
+    "runs/astra-json-b4-r1/report.json": "57a8007ae4be24ef2f645ad3035ba57d49243f8ebbf73aee7f292bc7896ca6c3",
+    "runs/astra-json-b4-r2/report.json": "f0c0b306e362a71abb8e3c5362f87638418189249e6ed73a9f4f75cc5eca9afe",
+    "runs/astra-json-b12-r0/report.json": "ef8164b5e7290bea484078fea0beb09b3f9c4b749004a636a116ef3ee6d1c64a",
+    "runs/astra-json-b12-r1/report.json": "1c61cda4d6100c5b063f055ff97379e1b03afcd40e9b075007610151301dafa1",
+    "runs/astra-json-b12-r2/report.json": "032b292cda9bc8cdc6de5fb5b5bbffd7bdfbcc6ad423bee8a781364bf19fe58d"
+  },
+  "all_calls_completed": true,
+  "new_estimated_usd": 3.72439,
+  "budget_after": {
+    "calls": 2917,
+    "authorized_usd": 100.0,
+    "prior_upper_usd": 1.0,
+    "estimated_usd": 20.070235,
+    "upper_usd": 90.233707
+  },
+  "frozen_design_sha256": "7831013faaf385850587f5c131a955f6abbbb86385c9f5b3f752daf8a63c905c",
+  "caveats": [
+    "12 repeated development questions, not 972 independent tasks",
+    "all models from one provider; guides differ in length",
+    "fixed output cap per request gives larger batches less output budget per question",
+    "token usage includes guides, schema, failures and reported reasoning; reasoning subset not added twice",
+    "no splicing with the original-guide or native-query experiments"
+  ],
+  "human_interpretation_review": "pending",
+  "reserved_question_calls": 0
+}

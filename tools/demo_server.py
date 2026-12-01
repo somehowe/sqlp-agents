@@ -48,7 +48,8 @@ def _bag(rows):
 class DemoLab:
     """Freeze a trusted owner's bundle before serving browser interventions."""
 
-    def __init__(self, bundle, compiler=DEFAULT_COMPILER, *, max_rows=500, timeout=2.0):
+    def __init__(self, bundle, compiler=DEFAULT_COMPILER, *, max_rows=500, timeout=2.0,
+                 bundle_dir=None):
         if len(json.dumps(bundle, allow_nan=False).encode("utf-8")) > MAX_BUNDLE_BYTES:
             raise ValueError("Bundle exceeds four MiB")
         if type(max_rows) is not int or not 1 <= max_rows <= 1000:
@@ -92,9 +93,14 @@ class DemoLab:
                     if not isinstance(name, str) or not name or not isinstance(snapshot, dict):
                         raise ValueError("Snapshot names and definitions are required")
                     raw_path = snapshot.get("database")
-                    if not isinstance(raw_path, str) or not Path(raw_path).is_absolute():
-                        raise ValueError("Registered database paths must be absolute")
-                    path = Path(raw_path).resolve()
+                    if not isinstance(raw_path, str) or not raw_path:
+                        raise ValueError("Registered snapshot requires a database path")
+                    path = Path(raw_path)
+                    if not path.is_absolute():
+                        if bundle_dir is None:
+                            raise ValueError("Registered database paths must be absolute without a bundle directory")
+                        path = bundle_dir / path
+                    path = path.resolve()
                     case = {key: scenario.get(key) for key in
                             ("id", "question", "column_count", "sql", "sqlp")}
                     case["expected_rows"] = snapshot.get("expected_rows")
@@ -341,7 +347,7 @@ def main():
             encoded = source.read(MAX_BUNDLE_BYTES + 1)
         if len(encoded) > MAX_BUNDLE_BYTES:
             raise ValueError("Bundle exceeds four MiB")
-        lab = DemoLab(_json(encoded), args.compiler)
+        lab = DemoLab(_json(encoded), args.compiler, bundle_dir=args.bundle.resolve().parent)
         with create_server(lab, args.port) as server:
             print("SQLP lab: http://127.0.0.1:" + str(server.server_address[1]) + "/ (no AI calls)", flush=True)
             server.serve_forever()

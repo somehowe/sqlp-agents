@@ -1,0 +1,89 @@
+\begin{table}[t]
+\caption{Corrected-guide native comparison: twelve questions repeated three
+times, one attempt per language; all failures included. Totals are provider
+input plus output, including guides and reasoning. These guides are a separate
+revision from the JSON/path study in Fig.~\ref{fig:crossover}.}
+\label{tab:results}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Snapshot-answer matches} & \multicolumn{3}{c}{Total tokens}\\
+Model & SQL & SQLP & NatSQL & SQL & SQLP & NatSQL\\
+\midrule
+Sol & 36/36 & 36/36 & 36/36 & 64\,864 & 65\,069 & 71\,160 \\
+Luna & 35/36 & 36/36 & 33/36 & 66\,256 & 66\,609 & 77\,997 \\
+Astra & 36/36 & 36/36 & 36/36 & 64\,638 & 64\,847 & 70\,750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/crossover.pdf}
+\caption{Original fixed-guide SQL/SQLP comparisons, high reasoning and an
+8,192-output-token cap per request. Points sum matched tasks across three
+repetitions. (a) All JSON cells match 36/36 answers per language/model; size one
+controls output format. (b) Each depth uses eight matched families; dashed
+lines add sixteen irrelevant tables. Change is
+$100(\sum T_P-\sum T_S)/\sum T_S$, using full input-plus-output totals;
+negative values favor SQLP. Lines connect tested settings, not evaluated
+intermediate depths; this is not a significance or depth-only causal estimate.}
+\label{fig:crossover}
+\end{figure*}
+
+\paragraph{A context-dependent token payoff}
+The original SQL/SQLP matrix has 1,872 generation calls and 2,232 outputs across
+twelve Chinook questions and 32 constructed templates, three models and three
+repetitions. Returned IDs are \texttt{gpt-6.1-sol}, \texttt{gpt-6-luna}, and
+\texttt{gpt-6-astra}; collection was on November 6, 2026. These guides add 43
+SQLP input tokens per call. At JSON size one, SQLP totals are higher; sizes
+four/twelve are lower for all models (Fig.~\ref{fig:crossover}a).
+Size-twelve reductions are 3.12--10.71\%, with all answers matching. Both
+languages benefit from batching; these are additional within-batch differences
+under the same guides/format.
+
+\paragraph{Tested path and catalog variants}
+All six model/catalog cells use more SQLP tokens at depths one/two and fewer
+at four/six. Depth-six reductions are 5.17--5.90\% with two tables and
+2.05--3.08\% with eighteen. Sol and Astra match all 96 answers per
+language/catalog. Narrow-catalog Luna matches 92/96 SQL and 95/96 SQLP;
+both match 96/96 in the wider catalog. Two SQL errors use undefined aliases,
+two choose the wrong terminal alias, and SQLP's failure capitalizes an exact-case
+role. The 1,147/1,152 primary matches also match both alternate graphs;
+these small constructed results establish neither an accuracy ranking nor
+general equivalence.
+
+\paragraph{Correcting and checking the NatSQL baseline}
+An earlier 108-call NatSQL calibration omitted native flat IN from its guide;
+its failed long-chain encodings cannot establish SQLP superiority. Those
+records are preserved. We added corresponding unrelated existence examples to
+all three guides and ran a separate 324-call comparison (Table~\ref{tab:results}).
+All 108 NatSQL outputs convert; three Luna failures are five-second execution
+timeouts after generating excessive IN blocks/cross joins. Original V1.6 code
+gives the same outcomes on the saved text. SQL's lone error chooses a wrong
+media-type literal. SQLP uses 0.32--0.53\% more total tokens than SQL and
+8.34--14.60\% fewer than NatSQL, including chosen guide premiums: 30 SQLP and
+168 NatSQL input tokens per call relative to SQL. This is not an intrinsic
+representation advantage.
+
+A separate post-hoc sensitivity clarifies that IN creates a membership block,
+adding 72 input tokens per call. Across all 108 new NatSQL attempts, matches
+become 36/35/36 for Sol/Luna/Astra, from 36/33/36; totals rise to
+73,134/81,105/73,052. The SQL/SQLP controls are reused, not new observations.
+This is guide sensitivity, not a selected replacement or general accuracy ranking.
+
+Separately, unchanged code reconstructs all 1,034 official Spider development
+gold examples using published RESDSQL schema metadata. The README's code/gold
+combination matches 970/1,034 executions for NatSQL and 1,003/1,034 for
+NatSQL\_G. These approach, but do not exactly reproduce, its published
+percentages. This validates gold reconstruction, not the original trained
+text-to-SQL system or our project-authored task meanings.
+
+\paragraph{Prejoined views}
+The depth-three control adds nine views and 106 columns, retaining base tables.
+Expanded-schema cells all match 36/36. Input rises from 20,001/20,517 to
+64,269/64,785 tokens per repetition for SQL/SQLP. Root-view adoption is only
+25/108 SQL and 2/108 SQLP attempts. A separate post-hoc 216-call follow-up
+requires view roots equally: each language uses views and matches answers in
+108/108 attempts. These are full-catalog exposure/use controls, not optimized
+workload-driven view selection.
