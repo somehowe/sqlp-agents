@@ -6,8 +6,9 @@ becomes `AUTHOR.aid`; the approved `institution_key` foreign key becomes the
 named `AUTHOR.university` reference. SQLP compiles against the resulting views.
 SQL can query the same views and receives the same relationship facts.
 
-This implements a restricted mapping/view layer inspired by the thesis's
-physical-to-logical construction and SQL view unfolding. It does not implement
+This mapping/view layer draws on
+[Enamul Haque's ARM research](../agents/references/README.md) on physical-to-logical
+construction and SQL view unfolding. It does not implement
 full `BuildARM`, abstract entity IDs, entity-result/equality semantics,
 alternative identifiers, identity merging, inheritance, preferences, duration,
 or automatic relationship discovery. SQLite expands the generated views.

@@ -2,7 +2,7 @@
 
 | Study | What to open |
 | --- | --- |
-| November 6 paper | [Four figure and table inputs](../paper/inputs/), [claim totals](../paper/claims-machine.json) and the [generator](../paper/build_results.py). The corrected NatSQL guide and subsequent guide sensitivity have separate summaries. |
+| November 6 studies | [Original comparison](nov6/original-study.json), [corrected NatSQL guide](nov6/corrected-natsql.json), [guide sensitivity](nov6/guide-sensitivity.json), [official converter reproduction](nov6/official-natsql.json), and [summary totals](nov6/claims-machine.json). |
 | November 13 three-language batches | [Recorded batch summary](nov13-batches.json) for the follow-up sharing context across questions. |
 | November 16–17 scale study | [Initial Luna run](nov16-luna.json), [three-model accounting](nov17-models.json), [matched NatSQL controls](nov17-natsql.json) and [completion and coverage](nov17-coverage.json). |
 

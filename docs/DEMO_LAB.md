@@ -31,7 +31,7 @@ Open `http://127.0.0.1:8765/`. Stop with Ctrl+C. No API key, third-party Python
 package, JavaScript build, or external CDN is needed. Use a new output folder.
 The default bundle contains eleven **prepared synthetic scenarios**, including
 a deliberately introduced DISTINCT mistake, and no invented provider usage.
-To load the recorded paper walkthrough and token presets from a fresh clone, use
+To load the recorded walkthrough and token presets from a fresh clone, use
 `python3 -m tools.demo_server --bundle agents/demo/bundle.json --port 8765`
 after `make`. See the [teammate handoff](../agents/README.md).
 

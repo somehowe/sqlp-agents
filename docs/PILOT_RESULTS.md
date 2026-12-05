@@ -73,8 +73,7 @@ The local archive is `resources/experiments/2026-11-06/`, outside `build/` so
 analyses, `summary.json`, `counterexample.json`, and the spending ledger. Each
 batch has 24 received responses, and its requests match the saved plan. The
 analyzer and all 23 viewer checks passed for every live report. Credentials are
-excluded. The [teammate handoff](../agents/README.md) includes the paper and
-links to the scored pilot reports.
+excluded. The [evidence index](../agents/evidence/README.md) links to the scored pilot reports.
 
 Estimated Standard API charge was **$0.1631**, including reported cache writes
 and cache-read discounts, using the published [OpenAI pricing](https://developers.openai.com/api/docs/pricing)

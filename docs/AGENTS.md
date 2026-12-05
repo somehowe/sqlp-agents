@@ -1,6 +1,6 @@
 # Agent context — SQLP for AI Agents
 
-The [repository entry point](../AGENTS.md) links here for project context. For the November 30 paper, demo, and data handoff, use [the teammate guide](../agents/README.md). The implementation and study status below are as of November 17, 2026.
+The [repository entry point](../AGENTS.md) links here for project context. For the recorded demo and study data, use [the teammate guide](../agents/README.md). The implementation and study status below are as of November 17, 2026.
 
 ## Current direction and context
 
@@ -221,12 +221,9 @@ current code and deliver it within the user's authorized scope.
 
 ## Implemented ARM mapping/view subset
 
-User-authorized timeline addition on November 1; implemented November 2. The thesis
-constructs an ARM layer from existing RM schemas, then rewrites queries back to
-SQL. This milestone implements a restricted, thesis-inspired mapping/view layer,
-not full ARM identity reasoning or general ARM-to-RM physical schema generation.
-The relevant actual thesis sections are 5.1.11–5.1.13 (printed pp.136–157); Chapter
-4 supplies reference semantics and Chapter 6 supplies integration examples.
+Implemented November 2. This milestone maps existing relational schemas to logical
+views and rewrites queries over those views to SQL. See the background on
+[Enamul Haque's ARM and SQLP research](../agents/references/README.md).
 
 - `tools.arm_mapping` validates reviewed entity/column/role mappings against real
   single-column non-null primary keys and total declared foreign keys, emits
@@ -353,9 +350,8 @@ The separate UR2PhD Part 1 assignment requests a section titled “Research cont
 - Keep the current code-status/next-step sections here updated after meaningful implementation progress. Avoid another competing roadmap or status file.
 - `resources/` is Git-ignored and contains optional local references and historical notes. Shared docs should be understandable without that directory.
 - `resources/NEW.md`, `FINDINGS.md`, and `LEARNING.md` are historical. Their native-engine priorities, old role assignments, grammar promises, and earlier snapshots are superseded. Retain useful learning preferences and source detail, not stale instructions.
-- Local deeper material includes `resources/paper.tex`, `resources/PhD_Thesis_Oct_10_Enam (1).pdf`, and `resources/icde-audit/`. Verify exact thesis locations/pages before quoting; do not import page maps from a differently named copy without checking.
 - Course source is `resources/ASSIGMENTS.tex` plus `ASSIGMENTS.bib` (spelling intentional). It uses the IEEEtran class and BibTeX style; upload both to Overleaf. Local build: `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` from `resources/`.
-- Edit the conference draft in [agents/paper/](../agents/paper/). Its four pages report the November 6 study. The [handoff](../agents/README.md) includes its source, captioned video, study records, and reproduction instructions. The local review correspondence remains private.
+- The conference draft is kept locally. The [handoff](../agents/README.md) includes the captioned video, study records, and demo instructions.
 - `resources/BACKUP_README.md` preserves the old README notes. Private mentor documents and generated companion code should not be published or adopted wholesale. The separate AI-built repository is a reference source, not evidence of ownership or a working feature in this repository.
 
 Consult sources in `resources/` when needed for a specific semantic question; do not make Ryan reread the entire thesis before the next small compiler increment.

@@ -1,6 +1,7 @@
 *.o
 /build/
 /resources/
+/agents/paper/
 __pycache__/
 .env
 .env.*

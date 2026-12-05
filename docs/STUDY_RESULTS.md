@@ -390,5 +390,5 @@ execution checks do not replace independent human semantic review.
 Try [Path Studio](DEMO_LAB.md) to inspect the compiler's actual joins, real table
 samples, duplicate-sensitive answers, and separately recorded costs. The default
 starter bundle is prepared, with no model calls or invented usage. The
-[teammate handoff](../agents/README.md) also provides the paper, video and the
+[teammate handoff](../agents/README.md) also provides the video and the
 recorded demo bundle used in the walkthrough.

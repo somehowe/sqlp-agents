@@ -1,28 +1,6 @@
 # Teammate handoff
 
-Start with **SQLP QueryLab: Inspecting the Cost and Correctness of Model-Generated Queries**. This is the four-page November 6 working draft, including its references. The November 13–17 experiments came later. [Read the paper](paper/paper.pdf) · [Edit the TeX](paper/paper.tex) · [Read the follow-up results](../docs/STUDY_RESULTS.md)
-
-## Build the paper
-
-The [paper directory](paper/) contains the bibliography, results table, plotted figure and three Path Studio screenshots. From the repository root, with pdfLaTeX, BibTeX, IEEEtran and latexmk installed, run
-
-```sh
-mkdir -p build/paper
-(cd agents/paper && latexmk -pdf -halt-on-error -outdir=../../build/paper paper.tex)
-pdfinfo build/paper/paper.pdf
-```
-
-The rebuilt PDF should have four pages. To edit in Overleaf, upload the contents of `agents/paper/` with its subdirectories and select `paper.tex` as the main document.
-
-To regenerate the table and chart, the [generator](paper/build_results.py) reads the four [saved study summaries](paper/inputs/). The following commands reproduce the archived `results.tex`, figure PDF and [claim totals](paper/claims-machine.json) with Python 3.12 on Linux.
-
-```sh
-python3.12 -m venv build/paper-env
-build/paper-env/bin/pip install -r agents/paper/plot-requirements.txt
-build/paper-env/bin/python agents/paper/build_results.py
-```
-
-## Run the demo shown in the paper
+## Run the recorded demo
 
 From the repository root, run
 
@@ -41,4 +19,4 @@ Open `http://127.0.0.1:8765/`. The bundle includes all six SQLite snapshots and 
 
 The [evidence index](evidence/README.md) maps each study to its protocols, downloadable scored reports, and inputs. The [ARM and SQLP references](references/README.md) identify Enamul Haque's foundational work. Use the [project context](../docs/AGENTS.md) for the compiler contracts and [root README](../README.md) for build requirements and test commands.
 
-For teammate review, check the intended relationship and duplicate rule against the question text, then compare the expected rows on both snapshots. Human interpretation review is still pending. The thirty reserved Chinook questions remain unrun, and Astra's wider public SQL run has partial coverage. The named authors still need to confirm the manuscript and affiliations before submission.
+For teammate review, check the intended relationship and duplicate rule against the question text, then compare the expected rows on both snapshots. Human interpretation review is still pending. The thirty reserved Chinook questions remain unrun, and Astra's wider public SQL run has partial coverage.
